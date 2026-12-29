@@ -818,6 +818,12 @@ const DB = {
   }
 };
 // ===== DB MODAL =====
+const ADR_FEATS = new Set([
+  'Always Prepared', 'Car Jump', 'Combo', 'Counter', 'Crazy Stunt',
+  'Flying Kick', 'Get Down!', 'Intuition', "I'll Make a Phone Call",
+  'Mastermind', 'Outsmart', 'Spinout'
+]);
+const fIcon = f => ADR_FEATS.has(f) ? '⚡ ' : '';
 function showDB(tab) {
   const old = document.getElementById('dbModal');
   if (old) old.remove();
@@ -860,7 +866,7 @@ function renderDBContent(tab) {
       <div class="db-card-desc">${r.desc}</div>
       <div style="font-size:12px;margin:4px 0;"><strong>Jobs:</strong> ${r.jobs.join(', ')}</div>
       <div style="font-size:11px;color:var(--muted);margin:3px 0;"><strong>Skills (+1 each):</strong> ${r.skills.join(' · ')}</div>
-      <div class="db-tags">${r.feats.map(f => `<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>
+      <div class="db-tags">${r.feats.map(f => `<span class="db-tag feat-tag">${fIcon(f)}${f}</span>`).join('')}</div>
       <div style="font-size:12px;margin-top:5px;"><strong>Gear:</strong> ${r.gear.join(' · ')}</div>
       <div style="font-size:11px;color:#555;margin-top:4px;"><strong>Catchphrases:</strong> ${r.catchphrases.map(c => `“${c}”`).join(' / ')}</div>
       <div style="font-size:11px;color:#555;margin-top:2px;"><strong>Flaws:</strong> ${r.flaws.join(' / ')}</div>
@@ -885,7 +891,7 @@ function renderDBContent(tab) {
       <div style="font-size:12px;font-style:italic;color:var(--red);margin:2px 0;">${t.quote}</div>
       <div class="db-card-desc">${t.desc}</div>
       <div style="font-size:11px;color:var(--muted);margin:3px 0;"><strong>Skills (+1 each):</strong> ${t.skills.join(' · ')}</div>
-      <div class="db-tags">${t.feats.map(f => `<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>`;
+      <div class="db-tags">${t.feats.map(f => `<span class="db-tag feat-tag">${fIcon(f)}${f}</span>`).join('')}</div>`;
       div.onclick = () => {
         document.getElementById('trope').value = name;
         mu();
@@ -899,7 +905,7 @@ function renderDBContent(tab) {
       const inSheet = (S.feats || []).some(f => f.n === name);
       const div = document.createElement('div');
       div.className = 'db-card' + (inSheet ? ' selected' : '');
-      div.innerHTML = `<div class="db-card-title">${name} ${inSheet ? '✓' : ''}</div><div class="db-card-desc">${desc}</div>`;
+      div.innerHTML = `<div class="db-card-title">${fIcon(name)}${name} ${inSheet ? '✓' : ''}</div><div class="db-card-desc">${desc}</div>`;
       div.onclick = () => {
         const idx = (S.feats || []).findIndex(f => f.n === name);
         const titleEl = div.querySelector('.db-card-title');
@@ -909,12 +915,12 @@ function renderDBContent(tab) {
           });
           S.feats = (S.feats || []).filter(f => f.n !== name);
           div.classList.remove('selected');
-          titleEl.textContent = name;
+          titleEl.textContent = `${fIcon(name)}${name}`;
         } else {
           addFeat(name, desc);
           S.feats = [...(S.feats || []), { n: name, d: desc }];
           div.classList.add('selected');
-          titleEl.textContent = `${name} ✓`;
+          titleEl.textContent = `${fIcon(name)}${name} ✓`;
         }
         mu();
       };
@@ -1093,7 +1099,7 @@ function showRoleModal(){
   const role=DB.roles[rn];if(!role)return;
   const old=document.getElementById('rm');if(old)old.remove();
   const ov=document.createElement('div');ov.className='modal-ov';ov.id='rm';ov.onclick=e=>{if(e.target===ov)ov.remove();};
-  ov.innerHTML=`<div class="modal-box"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:var(--red);">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
+  ov.innerHTML=`<div class="modal-box"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:var(--red);">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
   document.body.appendChild(ov);
 }
 
