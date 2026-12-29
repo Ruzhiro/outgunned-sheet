@@ -1059,7 +1059,7 @@ function renderDBContent(tab) {
     el.innerHTML = '<div style="font-size:12px;color:var(--red);margin-bottom:10px;font-weight:700;">Start: All Attributes = 2 · All Skills = 1 · Role & Trope = +2 Attrs & +18 Skills · +2 Free Skill Points (Max 3)</div>';
     DB.attrsGuide.forEach(a => {
       const div = document.createElement('div');
-      div.className = 'db-card' + (g.orange ? ' hero-feat' : '');
+      div.className = 'db-card';
       div.style.cursor = 'default';
       div.innerHTML = `<div class="db-card-title">${a.name}</div>
         <div class="db-card-desc" style="color:var(--ink);font-weight:600;margin-bottom:6px;">${a.desc}</div>
@@ -1072,7 +1072,7 @@ function renderDBContent(tab) {
 
     DB.guns.forEach(g => {
       const div = document.createElement('div');
-      div.className = 'db-card' + (item.orange ? ' hero-feat' : '');
+      div.className = 'db-card' + (g.orange ? ' hero-feat' : '');
       div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="db-card-title">${g.name} <span style="font-size:13px;color:var(--muted);">(${g.price})</span></div>
         <div class="db-tags" style="margin:0;">
@@ -1100,7 +1100,7 @@ function renderDBContent(tab) {
 
     DB.ammo.forEach(a => {
       const div = document.createElement('div');
-      div.className = 'db-card' + (fn === 'Muzzle-loading' ? ' hero-feat' : '');
+      div.className = 'db-card';
       div.innerHTML = `<div class="db-card-title">${a.name} <span style="font-size:13px;color:var(--muted);">(${a.price})</span></div>
         <div class="db-card-desc">${a.desc}</div>`;
       div.onclick = () => {
@@ -1119,7 +1119,7 @@ function renderDBContent(tab) {
 
     DB.gear.forEach(item => {
       const div = document.createElement('div');
-      div.className = 'db-card';
+      div.className = 'db-card' + (item.orange ? ' hero-feat' : '');
       div.innerHTML = `<div class="db-card-title">${item.name} <span style="font-size:13px;color:var(--muted);">(${item.price})</span></div>
         <div class="db-card-desc">${item.desc}</div>`;
       div.onclick = () => {
@@ -1138,14 +1138,13 @@ function renderDBContent(tab) {
 
     Object.entries(DB.gunFeats).forEach(([fn, fd]) => {
       const div = document.createElement('div');
-      div.className = 'db-card';
+      div.className = 'db-card' + (fn === 'Muzzle-loading' ? ' hero-feat' : '');
       div.style.cursor = 'default';
       div.innerHTML = `<div class="db-card-title">${fn}</div><div class="db-card-desc">${fd}</div>`;
       el.appendChild(div);
     });
   }
 }
-
 // ===== CORE DATA =====
 const ATTRS=[
   {key:'brawn', name:'BRAWN', skills:['Endure','Fight','Force','Stunt']},
