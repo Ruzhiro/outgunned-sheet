@@ -404,21 +404,36 @@ function subscribeRealtime(id){
   }).subscribe();
 }
 
-function autoSave(){
-  if(!isOwner||!S.cloudId)return;
+function autoSave() {
+  if (!isOwner || !S.cloudId) return;
   clearTimeout(autoSaveTimer);
-  autoSaveTimer=setTimeout(async()=>{
+  autoSaveTimer = setTimeout(async () => {
     gather();
-    const{portrait,...rest}=S;
-    const payload={name:S.heroName||'Unnamed',data:JSON.stringify(rest),portrait:S.portrait||''};
-    await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${S.cloudId}`,{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(payload)});
-    localStorage.setItem('og_char',JSON.stringify(S));
-    document.getElementById('saveStatus').textContent='● SAVED TO CLOUD';
-    document.getElementById('saveStatus').className='save-st saved';
-    saved=true;
-  },1000);
+    const { portrait, ...rest } = S;
+    const payload = {
+      name: S.heroName || 'Unnamed',
+      data: JSON.stringify(rest),
+      portrait: S.portrait || ''
+    };
+    try {
+      const res = await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${S.cloudId}`, {
+        method: 'PATCH',
+        headers: { ...H, 'Prefer': 'return=representation' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      localStorage.setItem('og_char', JSON.stringify(S));
+      document.getElementById('saveStatus').textContent = '● SAVED TO CLOUD';
+      document.getElementById('saveStatus').className = 'save-st saved';
+      saved = true;
+    } catch (err) {
+      console.error('Auto-save failed:', err);
+      document.getElementById('saveStatus').textContent = '● SAVE FAILED (OFFLINE?)';
+      document.getElementById('saveStatus').className = 'save-st';
+      showToast('Auto-save failed! Check connection ⚠️');
+    }
+  }, 1000);
 }
-
 // ===== DATABASE =====
 const DB={
   roles:{
