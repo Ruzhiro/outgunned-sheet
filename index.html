@@ -241,7 +241,8 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
 .db-card.hero-feat.selected { border-color: #e66b00; background: rgba(230,107,0,0.1); }
 .db-card.hero-feat .db-card-title { color: #d95d00; }
 .feat-item.hero-feat { border-top-color: #e66b00; }
-.feat-item.hero-feat .feat-n { color: #d95d00; }  
+.feat-item.hero-feat .feat-n { color: #d95d00; }
+
 /* READ-ONLY MODE */
 .sheet.readonly input, .sheet.readonly textarea, .sheet.readonly select,
 .sheet.readonly .ap, .sheet.readonly .sp, .sheet.readonly .gp, .sheet.readonly .cc,
@@ -378,7 +379,10 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
 
     <div class="gear-section">
       <div class="gear-hd">
-        <div class="box-title">GUNS & GEAR</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="box-title">GUNS & GEAR</div>
+          <button onclick="showDB('gear')" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;background:white;border:none;color:var(--red);cursor:pointer;padding:1px 7px;font-weight:700;">+ FROM DB</button>
+        </div>
         <div class="range-hd"><span>Mel</span><span>Cls</span><span>Med</span><span>Lng</span></div>
       </div>
       <div id="gearList"></div>
@@ -461,6 +465,7 @@ function autoSave() {
     }
   }, 1000);
 }
+
 // ===== DATABASE =====
 const DB = {
   roles: {
@@ -588,7 +593,7 @@ const DB = {
       orange: true,
       attr: "Smooth",
       tagline: "โรแมนติก · นักดาบ · พร้อมลุยเสมอ",
-      desc: "ทหารเสือผู้รับใช้ราชินี, โจรสลัดออกล่าสมบัติ, ขุนนางกบฏ หรือศาลเตี้ยผู้เปี่ยมเสน่ห์ที่ต่อสู้เพื่อประชาชน คมดาบของ Swashbuckler พร้อมปกป้องผู้弱แอ รับใช้ความถูกต้อง และลงโทษคนชั่ว... อย่างน้อย 1 ใน 3 ข้อนี้",
+      desc: "ทหารเสือผู้รับใช้ราชินี, โจรสลัดออกล่าสมบัติ, ขุนนางกบฏ หรือศาลเตี้ยผู้เปี่ยมเสน่ห์ที่ต่อสู้เพื่อประชาชน คมดาบของ Swashbuckler พร้อมปกป้องผู้อ่อนแอ รับใช้ความถูกต้อง และลงโทษคนชั่ว... อย่างน้อย 1 ใน 3 ข้อนี้",
       jobs: ["ทหารเสือ (Musketeer)", "ขุนนาง (Noble)", "จอมโจร (Bandit)"],
       skills: ["Fight", "Stunt", "Cool", "Shoot", "Flirt", "Leadership", "Style", "Awareness", "Dexterity", "Stealth"],
       feats: ["En Garde! (Hero Feats)", "Gunslinger", "Panache (Hero Feats)", "Parkour", "Rider (Hero Feats)", "Sword Fighter (Hero Feats)"],
@@ -863,8 +868,58 @@ const DB = {
     "Sword Fighter (Hero Feats)": "ได้ Free Re-roll เมื่อใช้ ซ่อม ประเมิน หรือจัดการเกี่ยวกับดาบหรืออาวุธระยะประชิดอื่นๆ",
     "Panache (Hero Feats)": "ระหว่างการต่อสู้ คุณสามารถทอย Action หรือ Reaction Roll แบบไหนก็ได้โดยใช้ Smooth + Style แทน Skill ที่เกมบังคับ",
     "Rider (Hero Feats)": "ได้ Free Re-roll ทุกการทอยที่เกี่ยวกับการขี่ม้า | [Quick Action] เมื่ออยู่ในที่โล่งหรือที่ที่ม้าเข้าถึงได้ จ่าย 1 Adrenaline เพื่อเรียกม้าคู่ใจออกมา"
+  },
+  guns: [
+    { name: "Pistol", price: "1$", feats: "—", mel: "0", cls: "0", med: "0", lng: "-2" },
+    { name: "Revolver", price: "1$", feats: "—", mel: "0", cls: "0", med: "0", lng: "-2" },
+    { name: "Machine Pistol", price: "2$", feats: "Rapid Fire, Short Range", mel: "0", cls: "+1", med: "0", lng: "X" },
+    { name: "Shotgun", price: "2$", feats: "Short Range, Slow Reload", mel: "+1", cls: "+1", med: "-2", lng: "X" },
+    { name: "Rifle", price: "2$", feats: "Accurate, Slow Reload", mel: "-2", cls: "+1", med: "+1", lng: "0" },
+    { name: "Assault Rifle", price: "3$", feats: "Accurate, Rapid Fire", mel: "0", cls: "+1", med: "+1", lng: "+1" },
+    { name: "Precision Rifle", price: "3$", feats: "Accurate, Precision Shot, Slow Reload", mel: "X", cls: "-1", med: "0", lng: "+2" },
+    { name: "Sub-machine Gun", price: "2$", feats: "Rapid Fire", mel: "0", cls: "+1", med: "+1", lng: "0" },
+    { name: "Machine Gun", price: "3$", feats: "Rapid Fire, Slow Reload", mel: "-2", cls: "0", med: "+2", lng: "+1" },
+    { name: "Bow", price: "2$", feats: "Silent, Single Shot", mel: "-1", cls: "0", med: "0", lng: "X" },
+    { name: "Throwing Knives (3)", price: "1$", feats: "Silent, Single Shot", mel: "-1", cls: "-1", med: "-2", lng: "X" },
+    { name: "Rocket Launcher", price: "3$", feats: "Explosive, Single Shot, Slow Reload", mel: "+2G", cls: "+2G", med: "+3", lng: "+3" },
+    { name: "Grenade", price: "2$", feats: "Explosive, Jam, Single Shot", mel: "+1G", cls: "+1G", med: "+2", lng: "+2" }
+  ],
+  ammo: [
+    { name: "Arrows (6)", price: "1$", desc: "ลูกธนูสำหรับ Bow" },
+    { name: "Rocket (1)", price: "2$", desc: "หัวจรวดสำหรับ Rocket Launcher" },
+    { name: "Mags (2)", price: "1$", desc: "แม็กกาซีนสำหรับอาวุธประเภทใดก็ได้ที่เลือก" }
+  ],
+  gear: [
+    { name: "Bulletproof Vest", price: "3$", desc: "ได้ Help ในการหลบ/ป้องกันกระสุน" },
+    { name: "Camera", price: "1$", desc: "ได้ Help ในการถ่ายรูป" },
+    { name: "Elegant Clothes", price: "3$", desc: "ได้ Help ในการสร้างความประทับใจ" },
+    { name: "First-aid Kit", price: "2$", desc: "ได้ Help ในการรักษาบาดแผล" },
+    { name: "Grappling Hook", price: "1$", desc: "ได้ Help ในการปีนป่ายและโหนตัว" },
+    { name: "Handcuffs", price: "1$", desc: "ได้ Help ในการจับกุม/พันธนาการคน" },
+    { name: "Heavy Mace", price: "1$", desc: "ได้ Help ในการพังประตูและทุบทำลายสิ่งของ" },
+    { name: "Knife/Sword", price: "1$", desc: "ได้ Help ในการตัดหรือฟันสิ่งของ" },
+    { name: "Lockpicking Set", price: "2$", desc: "ได้ Help ในการสะเดาะกุญแจหรือตู้เซฟ" },
+    { name: "Night Vision Device", price: "2$", desc: "ได้ Help ในการมองเห็นในความมืด" },
+    { name: "Portable Computer", price: "2$", desc: "ได้ Help ในการหาข้อมูลและเชื่อมต่อเครือข่าย" },
+    { name: "Scuba Gear", price: "3$", desc: "ได้ Help ในการดำน้ำและว่ายน้ำใต้น้ำ" },
+    { name: "Silencer", price: "2$", desc: "เพิ่ม Silent Feat ให้กับ Pistol, Assault Rifle หรือ Precision Rifle" },
+    { name: "Telescopic Sight", price: "2$", desc: "เพิ่ม Precision Shot Feat ให้กับ Rifle หรือ Assault Rifle" },
+    { name: "Toolbox", price: "1$", desc: "ได้ Help ในการซ่อมพาหนะและอุปกรณ์ต่างๆ" },
+    { name: "Wingsuit", price: "3$", desc: "ได้ Help ในการร่อนกลางอากาศ (มีร่มชูชีพในตัว)" }
+  ],
+  gunFeats: {
+    "Accurate": "ใช้ 1 เทิร์นเพื่อเล็งเป้าหมาย เทิร์นถัดไปได้ +1 เมื่อยิงเป้าหมายนั้น",
+    "Explosive": "ทะลุ Bulletproof Vest และ Armored Enemy Feats / ถ้ายิงในระยะ Melee หรือ Close จะถือเป็น Gamble เสมอ (หากเสีย Grit จาก Gamble ฮีโร่ทุกคนในระยะใกล้เคียงจะเสีย Grit เท่ากัน)",
+    "Jam": "ปืนไม่เสถียร ก่อนยิงต้องทอยเต๋า 6 หน้า 1 ลูก ถ้าออก 1 (Snake Eye) ปืนขัดลำกล้อง เสียการทอยและกระสุนที่ใช้ทันที",
+    "Precision Shot": "ใช้ยิงเป้าหมายที่อยู่ Out of Range (0) ได้",
+    "Rapid Fire": "เมื่อยิงคุ้มกัน (Covering Fire) ได้โบนัส +1 ในการทอย Reaction Roll ครั้งถัดไป",
+    "Short Range": "ไม่สามารถ Go Full Auto หรือยิง Covering Fire ในระยะ Medium หรือ Long ได้",
+    "Silent": "ปืนเก็บเสียง เวลายิงไม่ทำให้ศัตรูรู้ตัวและไม่เปิดเผยตำแหน่ง",
+    "Single Shot": "ไม่ใช้แม็กกาซีน (Mag) แต่ใช้กระสุนทีละนัด ให้นับจำนวนกระสุนในช่องอุปกรณ์แทน",
+    "Slow Reload": "ต้องใช้ Full Action แทน Quick Action ในการรีโหลดกระสุน"
   }
 };
+
 // ===== DB MODAL =====
 const ADR_FEATS = new Set([
   'Always Prepared', 'Car Jump', 'Combo', 'Counter', 'Crazy Stunt',
@@ -873,6 +928,7 @@ const ADR_FEATS = new Set([
   'En Garde! (Hero Feats)', 'Panache (Hero Feats)'
 ]);
 const fIcon = f => ADR_FEATS.has(f) ? '⚡ ' : '';
+
 function showDB(tab) {
   const old = document.getElementById('dbModal');
   if (old) old.remove();
@@ -890,6 +946,7 @@ function showDB(tab) {
       <button class="db-tab ${tab === 'feats' ? 'active' : ''}" onclick="showDB('feats')">FEATS (${Object.keys(DB.feats).length})</button>
       <button class="db-tab ${tab === 'ages' ? 'active' : ''}" onclick="showDB('ages')">AGES</button>
       <button class="db-tab ${tab === 'skills' ? 'active' : ''}" onclick="showDB('skills')">ATTRS & SKILLS</button>
+      <button class="db-tab ${tab === 'gear' ? 'active' : ''}" onclick="showDB('gear')">GUNS & GEAR</button>
     </div>
     <div id="dbContent"></div>`;
   ov.appendChild(box);
@@ -1001,6 +1058,83 @@ function renderDBContent(tab) {
         ${a.skills.map(([sn, sd]) => `<div style="font-size:12px;margin:2px 0;"><strong style="color:var(--red);">${sn}:</strong> ${sd}</div>`).join('')}`;
       el.appendChild(div);
     });
+  } else if (tab === 'gear') {
+    el.innerHTML = `<div style="font-size:12px;color:var(--red);margin-bottom:8px;font-weight:700;">กดที่ปืนหรือไอเทมเพื่อเพิ่มลงชีททันที · ซื้อปืนทุกครั้งแถมฟรี 1 Mag! (X = ยิงระยะนี้ไม่ได้, G = Gamble)</div>
+      <div class="sec-title">🔫 GUNS</div>`;
+
+    DB.guns.forEach(g => {
+      const div = document.createElement('div');
+      div.className = 'db-card';
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="db-card-title">${g.name} <span style="font-size:13px;color:var(--muted);">(${g.price})</span></div>
+        <div class="db-tags" style="margin:0;">
+          <span class="db-tag">Mel: <strong>${g.mel}</strong></span>
+          <span class="db-tag">Cls: <strong>${g.cls}</strong></span>
+          <span class="db-tag">Med: <strong>${g.med}</strong></span>
+          <span class="db-tag">Lng: <strong>${g.lng}</strong></span>
+        </div>
+      </div>
+      <div class="db-card-desc"><strong>Feats:</strong> ${g.feats}</div>`;
+      div.onclick = () => {
+        const label = g.feats !== '—' ? `${g.name} (${g.feats})` : g.name;
+        addGear(label, g.mel, g.cls, g.med, g.lng);
+        mu();
+        showToast(`Added ${g.name} 🔫`);
+      };
+      el.appendChild(div);
+    });
+
+    const ammoHd = document.createElement('div');
+    ammoHd.className = 'sec-title';
+    ammoHd.style.marginTop = '12px';
+    ammoHd.textContent = '📦 AMMO & MAGS';
+    el.appendChild(ammoHd);
+
+    DB.ammo.forEach(a => {
+      const div = document.createElement('div');
+      div.className = 'db-card';
+      div.innerHTML = `<div class="db-card-title">${a.name} <span style="font-size:13px;color:var(--muted);">(${a.price})</span></div>
+        <div class="db-card-desc">${a.desc}</div>`;
+      div.onclick = () => {
+        addGear(a.name);
+        mu();
+        showToast(`Added ${a.name} 📦`);
+      };
+      el.appendChild(div);
+    });
+
+    const gearHd = document.createElement('div');
+    gearHd.className = 'sec-title';
+    gearHd.style.marginTop = '12px';
+    gearHd.textContent = '🎒 GEAR';
+    el.appendChild(gearHd);
+
+    DB.gear.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'db-card';
+      div.innerHTML = `<div class="db-card-title">${item.name} <span style="font-size:13px;color:var(--muted);">(${item.price})</span></div>
+        <div class="db-card-desc">${item.desc}</div>`;
+      div.onclick = () => {
+        addGear(`${item.name} — ${item.desc}`);
+        mu();
+        showToast(`Added ${item.name} 🎒`);
+      };
+      el.appendChild(div);
+    });
+
+    const gfHd = document.createElement('div');
+    gfHd.className = 'sec-title';
+    gfHd.style.marginTop = '12px';
+    gfHd.textContent = '⚙️ GUN FEATS';
+    el.appendChild(gfHd);
+
+    Object.entries(DB.gunFeats).forEach(([fn, fd]) => {
+      const div = document.createElement('div');
+      div.className = 'db-card';
+      div.style.cursor = 'default';
+      div.innerHTML = `<div class="db-card-title">${fn}</div><div class="db-card-desc">${fd}</div>`;
+      el.appendChild(div);
+    });
   }
 }
 
@@ -1020,7 +1154,8 @@ const CONDS=[
   {n:'SCARED',a:'CRIME',pn:'BROKEN',pa:'ALL'},
 ];
 
-let S={heroName:'',role:'',trope:'',job:'',age:'',flaw:'',catchphrase:'',player:'',portrait:null,mission:'',exps:['','','',''],spotlight:false,attrs:{brawn:2,nerves:2,smooth:2,focus:2,crime:2},skills:{Endure:1,Fight:1,Force:1,Stunt:1,Cool:1,Drive:1,Shoot:1,Survival:1,Flirt:1,Leadership:1,Speech:1,Style:1,Detect:1,Fix:1,Heal:1,Know:1,Awareness:1,Dexterity:1,Stealth:1,Streetwise:1},adrenaline:1,grit:0,conds:Array(10).fill(false),death:'1',cash:0,storage:'',rideName:'',rideSpeed:0,feats:[],gear:[],contacts:[],cloudId:null};let saved=true;
+let S={heroName:'',role:'',trope:'',job:'',age:'',flaw:'',catchphrase:'',player:'',portrait:null,mission:'',exps:['','','',''],spotlight:false,attrs:{brawn:2,nerves:2,smooth:2,focus:2,crime:2},skills:{Endure:1,Fight:1,Force:1,Stunt:1,Cool:1,Drive:1,Shoot:1,Survival:1,Flirt:1,Leadership:1,Speech:1,Style:1,Detect:1,Fix:1,Heal:1,Know:1,Awareness:1,Dexterity:1,Stealth:1,Streetwise:1},adrenaline:1,grit:0,conds:Array(10).fill(false),death:'1',cash:0,storage:'',rideName:'',rideSpeed:0,feats:[],gear:[],contacts:[],cloudId:null};
+let saved=true;
 
 function buildSpotlightTrack(){
   const t=document.getElementById('spotlightTrack');if(!t)return;t.innerHTML='';
@@ -1148,10 +1283,9 @@ function showRoleModal(){
   const role=DB.roles[rn];if(!role)return;
   const old=document.getElementById('rm');if(old)old.remove();
   const ov=document.createElement('div');ov.className='modal-ov';ov.id='rm';ov.onclick=e=>{if(e.target===ov)ov.remove();};
-  ov.innerHTML=`<div class="modal-box"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:var(--red);">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
-  document.body.appendChild(ov);
   const borderColor = role.orange ? '#e66b00' : 'var(--red)';
-ov.innerHTML=`<div class="modal-box" style="border-color:${borderColor};"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl" style="color:${borderColor};">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:${borderColor};">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
+  ov.innerHTML=`<div class="modal-box" style="border-color:${borderColor};"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl" style="color:${borderColor};">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:${borderColor};">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
+  document.body.appendChild(ov);
 }
 
 function gather(){
@@ -1264,6 +1398,7 @@ async function loadFromCloud(id) {
     document.getElementById('saveStatus').className = 'save-st';
   }
 }
+
 function saveData(){gather();localStorage.setItem('og_char',JSON.stringify(S));updateSaved();showToast('Saved locally!');}
 function loadData(){const raw=localStorage.getItem('og_char');if(!raw)return;try{S=JSON.parse(raw);applyState();}catch(e){}}
 function clearData(){if(!confirm('Start a new character?'))return;localStorage.removeItem('og_char');location.reload();}
