@@ -916,7 +916,7 @@ function renderDBContent(tab) {
     Object.entries(DB.feats).forEach(([name, desc]) => {
       const inSheet = (S.feats || []).some(f => f.n === name);
       const div = document.createElement('div');
-      div.className = 'db-card' + (inSheet ? ' selected' : '') + (name.includes('(Hero Feats)') ? ' hero-feat' : ''); : '');
+      div.className = 'db-card' + (inSheet ? ' selected' : '') + (name.includes('(Hero Feats)') ? ' hero-feat' : '');
       div.innerHTML = `<div class="db-card-title">${fIcon(name)}${name} ${inSheet ? '✓' : ''}</div><div class="db-card-desc">${desc}</div>`;
       div.onclick = () => {
         const idx = (S.feats || []).findIndex(f => f.n === name);
