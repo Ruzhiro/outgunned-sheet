@@ -299,7 +299,7 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
             <option value="">— Select —</option>
             <option>The Commando</option><option>The Fighter</option><option>The Ace</option>
             <option>The Agent</option><option>The Face</option><option>The Nobody</option>
-            <option>The Brain</option><option>The Sleuth</option><option>The Criminal</option><option>The Spy</option>
+            <option>The Brain</option><option>The Sleuth</option><option>The Criminal</option><option>The Spy</option><option>The Swashbuckler</option>
           </select>
         </div>
         <div class="fl"><div class="lbl">Trope</div><input class="fi" id="trope" oninput="mu()"></div>
@@ -583,6 +583,19 @@ const DB = {
       catchphrases: ["ไม่มีเวลาแล้ว เดี๋ยวค่อยอธิบายทีหลัง", "ศัตรูของศัตรูคือมิตร", "มันอาจจะเป็นไปไม่ได้ แต่เราก็ต้องทำ"],
       flaws: ["ทุกคนล้วนโกหก", "ฉันทนความผิดพลาดไม่ได้", "ฉันกดดันตัวเองเพื่อภารกิจหนักเกินไป"],
       movies: "James Bond (007), Harry Hart (Kingsman), Lorraine Broughton (Atomic Blonde), Ethan Hunt (Mission: Impossible), The Protagonist (Tenet)"
+    },
+    "The Swashbuckler": {
+      orange: true,
+      attr: "Smooth",
+      tagline: "โรแมนติก · นักดาบ · พร้อมลุยเสมอ",
+      desc: "ทหารเสือผู้รับใช้ราชินี, โจรสลัดออกล่าสมบัติ, ขุนนางกบฏ หรือศาลเตี้ยผู้เปี่ยมเสน่ห์ที่ต่อสู้เพื่อประชาชน คมดาบของ Swashbuckler พร้อมปกป้องผู้弱แอ รับใช้ความถูกต้อง และลงโทษคนชั่ว... อย่างน้อย 1 ใน 3 ข้อนี้",
+      jobs: ["ทหารเสือ (Musketeer)", "ขุนนาง (Noble)", "จอมโจร (Bandit)"],
+      skills: ["Fight", "Stunt", "Cool", "Shoot", "Flirt", "Leadership", "Style", "Awareness", "Dexterity", "Stealth"],
+      feats: ["En Garde! (Hero Feats)", "Gunslinger", "Panache (Hero Feats)", "Parkour", "Rider (Hero Feats)", "Sword Fighter (Hero Feats)"],
+      gear: ["ดาบเรเปียร์ (Rapier)", "ชุดสุดหรู", "ปืนคาบศิลาหรือธนู"],
+      catchphrases: ["รับใช้ครับท่าน", "ขอท้าดวลตัวต่อตัว", "เกียรติยศคือคุณธรรมสูงสุด"],
+      flaws: ["ฉันแก้ทุกปัญหาด้วยดาบ", "ฉันห้ามใจจากสิ่งยั่วยุไม่ได้", "ฉันมีศักดิ์ศรีและมีคุณธรรมเกินไป"],
+      movies: "D’Artagnan (The Three Musketeers), Dread Pirate Roberts (The Princess Bride), Jack Sparrow & Angelica Teach (Pirates of the Caribbean), Robin Hood (Men in Tights), Alejandro Murrieta (The Mask of Zorro), Anna Valerious (Van Helsing), Jack Duquesne (Hawkeye)"
     }
   },
   tropes: {
@@ -893,7 +906,7 @@ function renderDBContent(tab) {
     Object.entries(DB.roles).forEach(([name, r]) => {
       const sel = S.role === name;
       const div = document.createElement('div');
-      div.className = 'db-card' + (sel ? ' selected' : '');
+      div.className = 'db-card' + (sel ? ' selected' : '') + (r.orange ? ' hero-feat' : '');
       div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
         <div class="db-card-title">${name.toUpperCase()} ${sel ? '✓' : ''}</div>
         <div style="font-size:11px;letter-spacing:1px;color:var(--red);font-weight:700;text-transform:uppercase;">+1 ${r.attr}</div>
@@ -1137,6 +1150,8 @@ function showRoleModal(){
   const ov=document.createElement('div');ov.className='modal-ov';ov.id='rm';ov.onclick=e=>{if(e.target===ov)ov.remove();};
   ov.innerHTML=`<div class="modal-box"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:var(--red);">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
   document.body.appendChild(ov);
+  const borderColor = role.orange ? '#e66b00' : 'var(--red)';
+ov.innerHTML=`<div class="modal-box" style="border-color:${borderColor};"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl" style="color:${borderColor};">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:${borderColor};">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
 }
 
 function gather(){
