@@ -235,6 +235,13 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
 .db-tab { font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 2px; padding: 4px 14px; border: none; cursor: pointer; background: #ddd; color: var(--ink); }
 .db-tab.active { background: var(--red); color: white; }
 
+/* HERO FEATS (สีส้ม) */
+.db-card.hero-feat { border-left: 4px solid #e66b00; }
+.db-card.hero-feat:hover { border-color: #e66b00; background: rgba(230,107,0,0.05); }
+.db-card.hero-feat.selected { border-color: #e66b00; background: rgba(230,107,0,0.1); }
+.db-card.hero-feat .db-card-title { color: #d95d00; }
+.feat-item.hero-feat { border-top-color: #e66b00; }
+.feat-item.hero-feat .feat-n { color: #d95d00; }  
 /* READ-ONLY MODE */
 .sheet.readonly input, .sheet.readonly textarea, .sheet.readonly select,
 .sheet.readonly .ap, .sheet.readonly .sp, .sheet.readonly .gp, .sheet.readonly .cc,
@@ -814,14 +821,19 @@ const DB = {
     "Silver Tongue": "ได้ Free Re-roll เมื่อโกหก โน้มน้าว หาทางประนีประนอม หรือต่อรองราคา",
     "Spinout": "[Full Turn] ฮีโร่ทุกคนบนรถที่คุณขับข้ามเทิร์น Reaction ในฉากไล่ล่าได้ทันที แล้วโยนเหรียญ: ออกหัว -1 Speed / ออกก้อย +1 Speed",
     "That's All?": "ได้ Free Re-roll เมื่อแสดงความกล้าหาญ ทนความเจ็บปวด หรือต้านทานการข่มขู่/สอบสวน",
-    "Too Young to Die": "เมื่อช่อง Bad Box ในแถบ Grit ถูกติ๊ก คุณจะไม่ติด Condition ใดๆ (เลือกได้เฉพาะตอนสร้างตัวละครวัย Young เท่านั้น)"
+    "Too Young to Die": "เมื่อช่อง Bad Box ในแถบ Grit ถูกติ๊ก คุณจะไม่ติด Condition ใดๆ (เลือกได้เฉพาะตอนสร้างตัวละครวัย Young เท่านั้น)",
+    "En Garde! (Hero Feats)": "คุณและเพื่อน 1 คน ได้โบนัส +1 ในการทอย Reaction Roll ครั้งถัดไปเมื่อรับมือศัตรู",
+    "Sword Fighter (Hero Feats)": "ได้ Free Re-roll เมื่อใช้ ซ่อม ประเมิน หรือจัดการเกี่ยวกับดาบหรืออาวุธระยะประชิดอื่นๆ",
+    "Panache (Hero Feats)": "ระหว่างการต่อสู้ คุณสามารถทอย Action หรือ Reaction Roll แบบไหนก็ได้โดยใช้ Smooth + Style แทน Skill ที่เกมบังคับ",
+    "Rider (Hero Feats)": "ได้ Free Re-roll ทุกการทอยที่เกี่ยวกับการขี่ม้า | [Quick Action] เมื่ออยู่ในที่โล่งหรือที่ที่ม้าเข้าถึงได้ จ่าย 1 Adrenaline เพื่อเรียกม้าคู่ใจออกมา"
   }
 };
 // ===== DB MODAL =====
 const ADR_FEATS = new Set([
   'Always Prepared', 'Car Jump', 'Combo', 'Counter', 'Crazy Stunt',
   'Flying Kick', 'Get Down!', 'Intuition', "I'll Make a Phone Call",
-  'Mastermind', 'Outsmart', 'Spinout'
+  'Mastermind', 'Outsmart', 'Spinout',
+  'En Garde! (Hero Feats)', 'Panache (Hero Feats)'
 ]);
 const fIcon = f => ADR_FEATS.has(f) ? '⚡ ' : '';
 function showDB(tab) {
@@ -904,7 +916,7 @@ function renderDBContent(tab) {
     Object.entries(DB.feats).forEach(([name, desc]) => {
       const inSheet = (S.feats || []).some(f => f.n === name);
       const div = document.createElement('div');
-      div.className = 'db-card' + (inSheet ? ' selected' : '');
+      div.className = 'db-card' + (inSheet ? ' selected' : '') + (name.includes('(Hero Feats)') ? ' hero-feat' : ''); : '');
       div.innerHTML = `<div class="db-card-title">${fIcon(name)}${name} ${inSheet ? '✓' : ''}</div><div class="db-card-desc">${desc}</div>`;
       div.onclick = () => {
         const idx = (S.feats || []).findIndex(f => f.n === name);
@@ -1041,7 +1053,7 @@ function toggleSpotlight() {
 function addFeat(n = '', d = '') {
   const l = document.getElementById('featsList');
   const r = document.createElement('div');
-  r.className = 'feat-item';
+  r.className = 'feat-item' + (n.includes('(Hero Feats)') ? ' hero-feat' : '');
   r.innerHTML = `<input class="feat-n" placeholder="FEAT NAME" oninput="mu()"><input class="feat-d" placeholder="effect..." oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;
   r.querySelector('.feat-n').value = n;
   r.querySelector('.feat-d').value = d;
