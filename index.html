@@ -711,6 +711,30 @@ const DB = {
       desc: "คุณทนดูความล้มเหลวของกฎหมายมานานพอแล้ว จึงตัดสินใจลงมือสะสางปัญหาด้วยวิธีรุนแรง วิธีการและศีลธรรมของคุณอยู่บนเส้นบางๆ ระหว่างถูกกับผิด",
       feats: ["Intimidation", "Martial Arts", "Parkour", "Shadow"],
       skills: ["Fight", "Stunt", "Leadership", "Detect", "Fix", "Awareness", "Stealth", "Streetwise"]
+    },
+    "Cool Veteran": {
+      orange: true,
+      attrs: ["Brawn", "Nerves"],
+      quote: "“หนึ่งเพื่อหมู่ หมู่เพื่อหนึ่ง!”",
+      desc: "เวลาทุกคนกำลังสังสรรค์สนุกสนานหลังจบภารกิจ คุณมักจะปลีกตัวไปนั่งดื่มเงียบๆ คนเดียว คุณคือแรงบันดาลใจของคนรุ่นใหม่และเป็นผู้นำของกลุ่ม แม้ลึกๆ จะไม่ค่อยรู้สึกว่าตัวเองคู่ควรก็ตาม และนั่นแหละคือความเท่ของคุณ",
+      feats: ["Gunslinger", "Military Background", "Pep Talk", "Rider (Hero Feats)"],
+      skills: ["Endure", "Fight", "Stunt", "Cool", "Shoot", "Survival", "Leadership", "Streetwise"]
+    },
+    "Friendly Brute": {
+      orange: true,
+      attrs: ["Brawn", "Crime"],
+      quote: "“หนึ่งเพื่อหมู่ หมู่เพื่อหนึ่ง!”",
+      desc: "ยอมรับตามตรงว่ามารยาทคุณไม่ได้ดีนัก คุณตัวใหญ่ มั่นใจในตัวเอง ชอบตามใจกิเลส แถมหัวร้อนง่าย... แต่นอกเหนือจากนั้นคุณเป็นคนน่ารักน่าคบ เพื่อนทุกคนพึ่งพาคุณได้เสมอ และพวกเขาโชคดีมากที่มีคุณเป็นเพื่อน",
+      feats: ["Bodybuilder", "Intimidation", "Punch Reload", "That's All?"],
+      skills: ["Endure", "Fight", "Force", "Cool", "Survival", "Leadership", "Heal", "Streetwise"]
+    },
+    "Witty Casanova": {
+      orange: true,
+      attrs: ["Smooth", "Focus"],
+      quote: "“หนึ่งเพื่อหมู่ หมู่เพื่อหนึ่ง!”",
+      desc: "คุณเป็นนักคิดสายวางแผนที่ปราดเปรื่อง แต่ในขณะเดียวกันก็เป็นฮีโร่ผู้เร่าร้อนและโรแมนติก สมองกับหัวใจ เหตุผลกับอารมณ์ ผสานกันได้อย่างลงตัวจนน่าทึ่ง สไตล์และเสน่ห์อันเหนือระดับของคุณคือเครื่องพิสูจน์ชั้นดี",
+      feats: ["Heartbreaker", "Outsmart", "Parkour", "Silver Tongue"],
+      skills: ["Stunt", "Flirt", "Speech", "Style", "Heal", "Know", "Dexterity", "Stealth"]
     }
   },
   ages: {
@@ -895,7 +919,7 @@ function renderDBContent(tab) {
     Object.entries(DB.tropes).forEach(([name, t]) => {
       const sel = S.trope === name;
       const div = document.createElement('div');
-      div.className = 'db-card' + (sel ? ' selected' : '');
+      div.className = 'db-card' + (sel ? ' selected' : '') + (t.orange ? ' hero-feat' : '');
       div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
         <div class="db-card-title">${name.toUpperCase()} ${sel ? '✓' : ''}</div>
         <div style="font-size:11px;letter-spacing:1px;color:var(--red);font-weight:700;text-transform:uppercase;">+1 ${t.attrs.join(' or ')}</div>
