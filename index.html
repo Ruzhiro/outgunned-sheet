@@ -455,157 +455,439 @@ function autoSave() {
   }, 1000);
 }
 // ===== DATABASE =====
-const DB={
-  roles:{
-    'The Commando':{attr:'Brawn',desc:'Elite soldier, S.W.A.T. Agent, special forces, army veteran, or survivalist.',jobs:['Soldier','Marine','Mercenary'],feats:['Hard to Kill','Hunter','Intimidation','Marksman','Military Background',"That's All?"],skills:['Endure','Fight','Force','Cool','Shoot','Survival','Leadership','Fix','Awareness','Stealth'],gear:['Knife','Telephone or Radio','Weapon of choice']},
-    'The Fighter':{attr:'Brawn',desc:'Martial artist, boxer, batterer, or self-defense expert.',jobs:['Martial Arts Teacher','Bodyguard','Bouncer'],feats:['Combo','Counter','Flying Kick','Hard to Kill','Martial Arts','Punch Reload'],skills:['Endure','Fight','Force','Stunt','Cool','Flirt','Leadership','Style','Heal','Dexterity'],gear:['One 1$ item of your choice']},
-    'The Ace':{attr:'Nerves',desc:'Race-car driver, motorcycle rider, courier, taxi driver, or aircraft pilot.',jobs:['Pilot','Courier','Private Driver'],feats:['Car Jump','Crazy Stunt','Full Throttle!','Mechanic','Proven Driver','Spinout'],skills:['Stunt','Cool','Drive','Shoot','Flirt','Style','Fix','Awareness','Dexterity','Streetwise'],gear:['Ride with Speed 1','Pistol or Shotgun']},
-    'The Agent':{attr:'Nerves',desc:'Police officer, FBI agent, firefighter, secret agent, or undercover cop.',jobs:['Police Officer','Government Agent','Double Agent'],feats:['Get Down!','Gunslinger','Hard to Kill','Lie to Me','Pep Talk','Selfless'],skills:['Endure','Fight','Stunt','Cool','Drive','Shoot','Leadership','Detect','Heal','Awareness'],gear:['Pistol','Handcuffs','Badge','Telephone or Radio']},
-    'The Face':{attr:'Smooth',desc:'Professional cheat, celebrity, influencer, artist, or wealthy entrepreneur.',jobs:['White-collar Worker','Actor','Professional Gambler'],feats:['Artist','Cash Flow','Heartbreaker','High Culture','Master of Disguise','Silver Tongue'],skills:['Flirt','Leadership','Speech','Style','Detect','Heal','Know','Dexterity','Stealth','Streetwise'],gear:['Elegant Clothes','Precious item of choice']},
-    'The Nobody':{attr:'Smooth',desc:'Simple everyday person, family man/woman, neighbor next door, or cashier.',jobs:['Employee','Cashier','Nurse'],feats:["I'll Make a Phone Call",'Lie to Me','Mechanic','Physician','Proven Driver','Silver Tongue'],skills:['Fight','Shoot','Survival','Leadership','Speech','Detect','Fix','Heal','Know','Dexterity'],gear:['1$ item of choice','Old ride with Speed 0']},
-    'The Brain':{attr:'Focus',desc:'University professor, scientist, hacker, rebel genius, or exceptional student.',jobs:['Researcher','Professor','Hacker'],feats:['Hacker','High Culture','Intuition','Mastermind','Outsmart','Scientist'],skills:['Drive','Leadership','Speech','Style','Detect','Fix','Heal','Know','Dexterity','Stealth'],gear:['Portable Computer','Notebook','Pencil']},
-    'The Sleuth':{attr:'Focus',desc:'Private investigator, homicide detective, investigative reporter, or bounty hunter.',jobs:['Detective','Reporter','Private Eye'],feats:['Detective',"I'll Make a Phone Call",'Intimidation','Marksman','Reporter','Shadow'],skills:['Endure','Stunt','Cool','Drive','Shoot','Detect','Know','Awareness','Stealth','Streetwise'],gear:['1$ item of choice','Pistol or Rifle or Shotgun']},
-    'The Criminal':{attr:'Crime',desc:'Thief, crafty safecracker, ex-con, fence, or member of a criminal gang.',jobs:['Thief','Convict','Informer'],feats:['Always Prepared','Gunslinger',"I'll Make a Phone Call",'Lockpick','Pickpocket','Silver Tongue'],skills:['Force','Stunt','Drive','Shoot','Survival','Speech','Awareness','Dexterity','Stealth','Streetwise'],gear:['Pistol','Knife or Lockpicking Set or Handcuffs']},
-    'The Spy':{attr:'Crime',desc:'Agent of Secret Services, infiltrator, or spy sent by a foreign nation.',jobs:['MI6 Agent','CIA Agent','KGB Spy'],feats:['Gunslinger','Heartbreaker','Martial Arts','Master of Disguise','Parkour','Shadow'],skills:['Endure','Fight','Stunt','Cool','Drive','Shoot','Flirt','Detect','Awareness','Stealth'],gear:['Elegant Clothes','Pistol with Silencer','Item of Choice']},
+const DB = {
+  roles: {
+    "The Commando": {
+      attr: "Brawn",
+      tagline: "STRONG. WELL TRAINED. UNSTOPPABLE.",
+      desc: "An elite soldier, a S.W.A.T. Agent, a member of the special forces, an army veteran, or a survivalist ready for anything. Commandos are the best of the best of the best, the toughest Heroes out there. Forged in the heat of battle, they face danger head-on.",
+      jobs: ["Soldier", "Marine", "Mercenary"],
+      skills: ["Endure", "Fight", "Force", "Cool", "Shoot", "Survival", "Leadership", "Fix", "Awareness", "Stealth"],
+      feats: ["Hard to Kill", "Hunter", "Intimidation", "Marksman", "Military Background", "That's All?"],
+      gear: ["Knife", "Telephone or Radio", "Weapon of choice"],
+      catchphrases: ["Stay back, I got this", "Nobody left behind", "If it bleeds, we can defeat it"],
+      flaws: ["I don't trust anyone", "I think everyone else is weak", "I never know when to back down"],
+      movies: "John Matrix (Commando), Sarah Connor (Terminator 2), Luke Hobbs (Fast & Furious), Furiosa (Mad Max: Fury Road), John Rambo (Rambo), Scott Ward (Army of the Dead), Major Dutch Schaefer (Predator), Sgt. B.A. Baracus (The A-Team)"
+    },
+    "The Fighter": {
+      attr: "Brawn",
+      tagline: "FISTS OF STEEL. FIT. UNBEATABLE.",
+      desc: "A martial artist, a boxer, a batterer, or a self-defense expert. Armed only with their fists and good intentions, their fists happen to be registered weapons and their kicks never miss.",
+      jobs: ["Martial Arts Teacher", "Bodyguard", "Bouncer"],
+      skills: ["Endure", "Fight", "Force", "Stunt", "Cool", "Flirt", "Leadership", "Style", "Heal", "Dexterity"],
+      feats: ["Combo", "Counter", "Flying Kick", "Hard to Kill", "Martial Arts", "Punch Reload"],
+      gear: ["One 1$ item of your choice"],
+      catchphrases: ["Let's get to the bottom of this. You and me, one on one", "There's no need to fight", "It doesn't hurt!"],
+      flaws: ["I don't believe in myself", "This old wound won't let me be", "I'm too hot-headed"],
+      movies: "Lee (Enter the Dragon), Bheem (RRR), Frank Dux (Bloodsport), Rocky Balboa (Rocky), Ip Man (Ip Man), Ben (Watch Out, We're Mad!), Inspector Lee (Rush Hour), Natasha Romanoff (The Avengers), Chun-Li (Street Fighter)"
+    },
+    "The Ace": {
+      attr: "Nerves",
+      tagline: "FAST. RISK TAKER. PURE ADRENALINE.",
+      desc: "A race-car driver or motorcycle rider, a courier, an expert taxi driver, or an aircraft pilot. Aces live their life a quarter mile at a time and only feel alive during electrifying high-speed chases.",
+      jobs: ["Pilot", "Courier", "Private Driver"],
+      skills: ["Stunt", "Cool", "Drive", "Shoot", "Flirt", "Style", "Fix", "Awareness", "Dexterity", "Streetwise"],
+      feats: ["Car Jump", "Crazy Stunt", "Full Throttle!", "Mechanic", "Proven Driver", "Spinout"],
+      gear: ["Ride with Speed 1", "Pistol or Shotgun"],
+      catchphrases: ["Freedom is priceless", "Family always comes first", "I feel a need for speed!"],
+      flaws: ["I can never refuse a challenge", "I can't stand laws and rules", "I'm absent-minded and flaky"],
+      movies: "Pete “Maverick” Mitchell (Top Gun), Dom Toretto & Letty Ortiz (Fast & Furious), Memphis Raines & Sway (Gone in 60 Seconds), Baby (Baby Driver), Annie Porter (Speed), Capt. Murdock (The A-Team)"
+    },
+    "The Agent": {
+      attr: "Nerves",
+      tagline: "BRAVE. PROTECTOR. HARD TO KILL.",
+      desc: "A police officer, a special agent from the FBI, a firefighter, a secret agent, or an undercover cop. Heroes with a badge, nerves of steel, and always ready to step in when duty calls.",
+      jobs: ["Police Officer", "Government Agent", "Double Agent"],
+      skills: ["Endure", "Fight", "Stunt", "Cool", "Drive", "Shoot", "Leadership", "Detect", "Heal", "Awareness"],
+      feats: ["Get Down!", "Gunslinger", "Hard to Kill", "Lie to Me", "Pep Talk", "Selfless"],
+      gear: ["Pistol", "Handcuffs", "Badge", "Telephone or Radio"],
+      catchphrases: ["Not in my city", "Give it here, I'll do it", "I'm not a hero, I'm just doing my job"],
+      flaws: ["I'm too arrogant and overconfident", "I always trust the wrong people", "I never accept help and don't work well with others"],
+      movies: "John McClane (Die Hard), Axel Foley (Beverly Hills Cop), Maria Hill (The Avengers), Johnny Utah (Point Break), Mike Lowrey (Bad Boys), Sgt. Nicholas Angel (Hot Fuzz), A. Rama Raju (RRR)"
+    },
+    "The Face": {
+      attr: "Smooth",
+      tagline: "CHARMING. SMILING. CONFIDENT.",
+      desc: "A professional cheat, a celebrity, a skilled influencer, an artist, or a wealthy entrepreneur. Heroes with dazzling smiles who get out of any problem by leveraging their smooth allure and silver tongue.",
+      jobs: ["White-collar Worker", "Actor", "Professional Gambler"],
+      skills: ["Flirt", "Leadership", "Speech", "Style", "Detect", "Heal", "Know", "Dexterity", "Stealth", "Streetwise"],
+      feats: ["Artist", "Cash Flow", "Heartbreaker", "High Culture", "Master of Disguise", "Silver Tongue"],
+      gear: ["Elegant Clothes", "Precious item of choice (jewelry, golden lighter, etc.)"],
+      catchphrases: ["Trust me", "Do you know who you're talking to?", "Surely we can reach an agreement"],
+      flaws: ["I underestimate my enemies", "I'm too vain", "I'm a sucker for a pretty face"],
+      movies: "Danny Ocean (Ocean's Eleven), Kid (Watch Out, We're Mad!), Vince Larkin (Con Air), Derek Zoolander (Zoolander), Jack Sparrow (Pirates of the Caribbean), Phil Wenneck (The Hangover), Peter Venkman (Ghostbusters), Saul Goodman (Breaking Bad), Faceman (The A-Team)"
+    },
+    "The Nobody": {
+      attr: "Smooth",
+      tagline: "BASIC. PERSON NEXT-DOOR. WRONG PLACE.",
+      desc: "A simple, everyday person, a family man or woman, the neighbor next door, a retiree, or a cashier. They didn't ask to become Heroes, but when action comes a-knocking, they prove more determined than they believed.",
+      jobs: ["Employee", "Cashier", "Nurse"],
+      skills: ["Fight", "Shoot", "Survival", "Leadership", "Speech", "Detect", "Fix", "Heal", "Know", "Dexterity"],
+      feats: ["I'll Make a Phone Call", "Lie to Me", "Mechanic", "Physician", "Proven Driver", "Silver Tongue"],
+      gear: ["1$ item of choice", "Old ride with Speed 0"],
+      catchphrases: ["I didn't even want to come here!", "Everyone can do their part", "My kids are not gonna believe this!"],
+      flaws: ["I can't fend for myself", "I trust everyone", "I'm afraid of guns"],
+      movies: "Zeus Carver (Die Hard with a Vengeance), Cole Turner (Ghosted), Sarah Ross (R.E.D.), Calvin Joyner (Central Intelligence), Helen Tasker (True Lies), Eggsy (Kingsman), Jack Burton (Big Trouble in Little China), Bob Newby (Stranger Things), Danny Butterman (Hot Fuzz)"
+    },
+    "The Brain": {
+      attr: "Focus",
+      tagline: "SMART. EXPERT. RESOURCEFUL.",
+      desc: "A university professor, a scientist, a hacker, a rebel genius, or an exceptional student. The thinking mind of the group, with knowledge to spare and unmatched intuition and intelligence.",
+      jobs: ["Researcher", "Professor", "Hacker"],
+      skills: ["Drive", "Leadership", "Speech", "Style", "Detect", "Fix", "Heal", "Know", "Dexterity", "Stealth"],
+      feats: ["Hacker", "High Culture", "Intuition", "Mastermind", "Outsmart", "Scientist"],
+      gear: ["Portable Computer", "Notebook", "Pencil"],
+      catchphrases: ["Hear me out. I have a plan!", "Have I ever been wrong before?", "With the right lever, I shall move the world"],
+      flaws: ["I think too much before acting", "I'm really out of shape", "Without my glasses, I am nearly blind"],
+      movies: "Matt Farrell (Live Free or Die Hard), Claire Dearing (Jurassic World), Benji Dunn (Mission: Impossible), Daniel Jackson (Stargate), Dr. Grace Augustine (Avatar), Q (James Bond), Lucius Fox (Batman Begins), Richard Kimble (The Fugitive), David Levinson (Independence Day), Col. Hannibal Smith (The A-Team)"
+    },
+    "The Sleuth": {
+      attr: "Focus",
+      tagline: "INSIGHTFUL. ONE STEP AHEAD. EYE FOR DETAILS.",
+      desc: "A private investigator, a homicide detective, an investigative reporter, or a bounty hunter. Sleuths always pick up on details others miss and know the right questions to ask to solve the case.",
+      jobs: ["Detective", "Reporter", "Private Eye"],
+      skills: ["Endure", "Stunt", "Cool", "Drive", "Shoot", "Detect", "Know", "Awareness", "Stealth", "Streetwise"],
+      feats: ["Detective", "I'll Make a Phone Call", "Intimidation", "Marksman", "Reporter", "Shadow"],
+      gear: ["1$ item of choice", "Pistol or Rifle or Shotgun"],
+      catchphrases: ["You can run but you cannot hide", "The truth always comes out in the end", "You can't run from your past"],
+      flaws: ["I don't know when to shut up", "I'm a slave to my vices", "I'm not comfortable with children"],
+      movies: "Bryan Mills (Taken), Jackson Healy (The Nice Guys), Thomas Magnum (Magnum P.I.), Benoit Blanc (Knives Out), Ben Urich (Daredevil), Rick Deckard (Blade Runner), Jessica Fletcher (Murder, She Wrote), Roger Murtaugh (Lethal Weapon), Lt. Columbo (Columbo)"
+    },
+    "The Criminal": {
+      attr: "Crime",
+      tagline: "STEALTHY. STREETWISE. SELF-SERVING.",
+      desc: "A thief, a crafty safecracker, an ex-con, a fence, or a member of a criminal gang. Quick-fingered thieves and burglary specialists who spend their lives avoiding the eye of the law.",
+      jobs: ["Thief", "Convict", "Informer"],
+      skills: ["Force", "Stunt", "Drive", "Shoot", "Survival", "Speech", "Awareness", "Dexterity", "Stealth", "Streetwise"],
+      feats: ["Always Prepared", "Gunslinger", "I'll Make a Phone Call", "Lockpick", "Pickpocket", "Silver Tongue"],
+      gear: ["Pistol", "Knife or Lockpicking Set or Handcuffs"],
+      catchphrases: ["In and out. It's a piece of cake", "I'm not going back to prison", "If you want something, you have to take it"],
+      flaws: ["I take nothing seriously", "I'm too greedy and self-serving", "I'm too anxious to prove myself"],
+      movies: "Linus Caldwell (Ocean's Eleven), Danny Atlas (Now You See Me), Virginia “Gin” Baker (Entrapment), Roy Waller (Matchstick Men), Ladybug (Bullet Train), Nolan Booth (Red Notice), Doug Judy (Brooklyn Nine-Nine)"
+    },
+    "The Spy": {
+      attr: "Crime",
+      tagline: "QUIET. ON THE AGENCY'S SECRET SERVICE. ELEGANT.",
+      desc: "An agent of the Secret Services, an infiltrator, or a spy sent by a foreign nation. Cool and calculating people with irresistible charm and a license to kill, always one step ahead.",
+      jobs: ["MI6 Agent", "CIA Agent", "KGB Spy"],
+      skills: ["Endure", "Fight", "Stunt", "Cool", "Drive", "Shoot", "Flirt", "Detect", "Awareness", "Stealth"],
+      feats: ["Gunslinger", "Heartbreaker", "Martial Arts", "Master of Disguise", "Parkour", "Shadow"],
+      gear: ["Elegant Clothes", "Pistol with Silencer", "Item of Choice"],
+      catchphrases: ["There's no time. I'll explain later", "The enemy of my enemy is my friend", "It might be impossible, but we have to do it"],
+      flaws: ["Everybody lies", "I don't tolerate mistakes", "I push myself too hard for the mission"],
+      movies: "Napoleon Solo (The Man from U.N.C.L.E.), James Bond (007), Harry Hart (Kingsman), Lorraine Broughton (Atomic Blonde), Harry Tasker (True Lies), Ethan Hunt (Mission: Impossible), The Protagonist (Tenet), Lt. Archie Hicox (Inglourious Basterds), Sadie Rhodes (Ghosted)"
+    }
   },
-  tropes:{
-    'Bad to the Bone':{attrs:['Nerves','Crime'],desc:"You're clearly trouble. Arrogant, but maybe looking for a chance to do the right thing.",feats:['Knife Thrower','Parkour','Proven Driver','Shadow'],skills:['Force','Stunt','Drive','Shoot','Flirt','Style','Dexterity','Streetwise']},
-    'Cheater':{attrs:['Smooth','Crime'],desc:"You lie for work, for fun, or out of necessity. Trusting you is risky.",feats:['Pickpocket','Lockpick','Shadow','Silver Tongue'],skills:['Stunt','Cool','Shoot','Speech','Style','Dexterity','Stealth','Streetwise']},
-    'Cool but Distressed':{attrs:['Nerves','Smooth'],desc:"You mope around brooding about your past. A mess... but so damn cool.",feats:['Detective','Gunslinger','Proven Driver','Silver Tongue'],skills:['Fight','Cool','Drive','Shoot','Flirt','Detect','Know','Streetwise']},
-    'Diehard':{attrs:['Brawn','Nerves'],desc:"No matter how many times they push you down, you keep standing back up.",feats:['Gunslinger','Hard to Kill','Martial Arts','Military Background'],skills:['Endure','Force','Fight','Cool','Drive','Shoot','Leadership','Heal']},
-    'Free Spirit':{attrs:['Brawn','Crime'],desc:"Nobody can tell you what to do. You're temperamental, rebellious, hate following orders.",feats:['Artist','Parkour','Pickpocket',"That's All?"],skills:['Fight','Stunt','Drive','Survival','Style','Fix','Stealth','Streetwise']},
-    'Genius Bruiser':{attrs:['Brawn','Focus'],desc:"Brilliant brain in a bodybuilder frame. Prefer playing smart but can hold your own.",feats:['Bodybuilder','High Culture','Scientist',"That's All?"],skills:['Endure','Force','Fight','Leadership','Speech','Fix','Know','Heal']},
-    'Good Samaritan':{attrs:['Smooth','Focus'],desc:"To you, helping others is the obvious choice.",feats:['Get Down!','High Culture','Physician','Selfless'],skills:['Endure','Cool','Shoot','Speech','Style','Detect','Heal','Know']},
-    'Hot Stuff':{attrs:['Smooth','Crime'],desc:"Elegant, sexy, irresistibly stylish. People turn to look when you walk by.",feats:['Artist','Cash Flow','Heartbreaker',"I'll Make a Phone Call"],skills:['Fight','Drive','Flirt','Style','Detect','Know','Awareness','Dexterity']},
-    'Hunk':{attrs:['Brawn','Smooth'],desc:"Big, tall, muscular, athletic. Perhaps tough and intimidating, or a gentle giant.",feats:['Bodybuilder','Combo','Intimidation','Selfless'],skills:['Endure','Force','Fight','Stunt','Survival','Flirt','Leadership','Style']},
-    'Jerk with a Heart of Gold':{attrs:['Brawn','Smooth'],desc:"Impudent, unreasonable, too sure of yourself. Sometimes unbearable, but you care.",feats:['Heartbreaker','Martial Arts','Parkour','Silver Tongue'],skills:['Fight','Survival','Flirt','Speech','Style','Dexterity','Stealth','Streetwise']},
-    'Last Boy/Girl Scout':{attrs:['Brawn','Nerves'],desc:"Good morals, old-school education. Face missions with determination and naivety.",feats:['Hard to Kill','Hunter','Military Background','Selfless'],skills:['Endure','Stunt','Cool','Shoot','Survival','Flirt','Fix','Stealth']},
-    'Leader':{attrs:['Nerves','Focus'],desc:"Always on the first line, ready to lead by example. Steady and reliable.",feats:['Always Prepared','Get Down!','Head on a Swivel','Mastermind'],skills:['Endure','Cool','Shoot','Survival','Leadership','Detect','Heal','Know']},
-    'Lone Wolf':{attrs:['Brawn','Crime'],desc:"Abrasive to strangers, but your friends know they can rely on you.",feats:['Archer','Head on a Swivel','Martial Arts',"That's All?"],skills:['Force','Fight','Stunt','Cool','Survival','Flirt','Leadership','Streetwise']},
-    'Mentor':{attrs:['Smooth','Focus'],desc:"Always know the right thing to say. Sometimes too strict, but the parent-figure everyone needs.",feats:['Always Prepared','Mastermind','Pep Talk','Silver Tongue'],skills:['Endure','Cool','Survival','Leadership','Speech','Heal','Know','Awareness']},
-    'Neurotic Geek':{attrs:['Focus','Crime'],desc:"A real nerd. Computers, comics, and pop culture have no secrets for you.",feats:['Hacker','Intuition','Outsmart','Scientist'],skills:['Drive','Speech','Detect','Fix','Know','Awareness','Dexterity','Stealth']},
-    'Party Killer':{attrs:['Nerves','Crime'],desc:"When everyone else is hyped, you always know how to ruin the moment.",feats:['Head on a Swivel','Marksman','Mastermind','Pep Talk'],skills:['Force','Stunt','Cool','Shoot','Leadership','Awareness','Stealth','Streetwise']},
-    'Trusty Sidekick':{attrs:['Nerves','Focus'],desc:"You stick by one person's side as the perfect wingman.",feats:['Get Down!','Mechanic','Physician','Proven Driver'],skills:['Drive','Shoot','Survival','Speech','Heal','Fix','Dexterity','Stealth']},
-    'Vigilante':{attrs:['Brawn','Focus'],desc:"The law failed, so you intervene the hard way. Methods and morals are borderline.",feats:['Intimidation','Martial Arts','Parkour','Shadow'],skills:['Fight','Stunt','Leadership','Detect','Fix','Awareness','Stealth','Streetwise']},
+  tropes: {
+    "Bad to the Bone": {
+      attrs: ["Nerves", "Crime"],
+      quote: "“Listen, I'm no hero. I do not care.”",
+      desc: "You're clearly trouble. You're the kind of arrogant prick no parent would ever want to see beside their child. You're bad news, no two ways about it. But maybe you're only looking for a chance to do the right thing.",
+      feats: ["Knife Thrower", "Parkour", "Proven Driver", "Shadow"],
+      skills: ["Force", "Stunt", "Drive", "Shoot", "Flirt", "Style", "Dexterity", "Streetwise"]
+    },
+    "Cheater": {
+      attrs: ["Smooth", "Crime"],
+      quote: "“I swear. I have never seen this man in my life!”",
+      desc: "You lie for work, for fun, or out of necessity. Anyway, you lie well, often, and easily. Trusting you is a really risky decision, but you know how to be persuasive.",
+      feats: ["Pickpocket", "Lockpick", "Shadow", "Silver Tongue"],
+      skills: ["Stunt", "Cool", "Shoot", "Speech", "Style", "Dexterity", "Stealth", "Streetwise"]
+    },
+    "Cool but Distressed": {
+      attrs: ["Nerves", "Smooth"],
+      quote: "“It's useless... You'd never understand.”",
+      desc: "Your house is in complete disarray, and you mope around with your head hung low, brooding about your traumatic past in-between a cigarette and a shot. You're a mess... But so damn cool at the same time.",
+      feats: ["Detective", "Gunslinger", "Proven Driver", "Silver Tongue"],
+      skills: ["Fight", "Cool", "Drive", "Shoot", "Flirt", "Detect", "Know", "Streetwise"]
+    },
+    "Diehard": {
+      attrs: ["Brawn", "Nerves"],
+      quote: "“Do your worst. I can do this all day.”",
+      desc: "It doesn't matter how many times they push you to the ground, you just keep standing back up to fight for what you believe in. When tensions run high, you always manage to give it your best.",
+      feats: ["Gunslinger", "Hard to Kill", "Martial Arts", "Military Background"],
+      skills: ["Endure", "Force", "Fight", "Cool", "Drive", "Shoot", "Leadership", "Heal"]
+    },
+    "Free Spirit": {
+      attrs: ["Brawn", "Crime"],
+      quote: "“I go wherever I want and only do what I want to do.”",
+      desc: "Nobody can tell you what to do. You're temperamental and rebellious, and hate the idea of following orders or keeping to the plan. You'd much rather improvise.",
+      feats: ["Artist", "Parkour", "Pickpocket", "That's All?"],
+      skills: ["Fight", "Stunt", "Drive", "Survival", "Style", "Fix", "Stealth", "Streetwise"]
+    },
+    "Genius Bruiser": {
+      attrs: ["Brawn", "Focus"],
+      quote: "“Let's try to be reasonable. There's no need to resort to violence.”",
+      desc: "You've got a brilliant brain piloting the frame of a bodybuilder. You prefer to play it smart whenever possible, but if push comes to shove, you can hold your own in a fight.",
+      feats: ["Bodybuilder", "High Culture", "Scientist", "That's All?"],
+      skills: ["Endure", "Force", "Fight", "Leadership", "Speech", "Fix", "Know", "Heal"]
+    },
+    "Good Samaritan": {
+      attrs: ["Smooth", "Focus"],
+      quote: "“It was the right thing to do. Anyone would have done the same.”",
+      desc: "To you, helping others is the obvious choice. Doesn't matter if you have to hold the door or run into a burning building. If there were more people like you, the world would be a better place.",
+      feats: ["Get Down!", "High Culture", "Physician", "Selfless"],
+      skills: ["Endure", "Cool", "Shoot", "Speech", "Style", "Detect", "Heal", "Know"]
+    },
+    "Hot Stuff": {
+      attrs: ["Smooth", "Crime"],
+      quote: "“Close your eyes. I have a surprise you're going to love.”",
+      desc: "You're elegant and sexy, irresistibly stylish, or simply ridiculously good looking. When you walk down the street, people turn to look at you. It's impossible to resist your charm.",
+      feats: ["Artist", "Cash Flow", "Heartbreaker", "I'll Make a Phone Call"],
+      skills: ["Fight", "Drive", "Flirt", "Style", "Detect", "Know", "Awareness", "Dexterity"]
+    },
+    "Hunk": {
+      attrs: ["Brawn", "Smooth"],
+      quote: "“Step away from the door. I'll take care of this.”",
+      desc: "You're pretty big, tall, muscular, and athletic. Perhaps you're tough and intimidating, or maybe a gentle giant who always knows how to put people at ease. Either way, you've clearly been hitting the gym.",
+      feats: ["Bodybuilder", "Combo", "Intimidation", "Selfless"],
+      skills: ["Endure", "Force", "Fight", "Stunt", "Survival", "Flirt", "Leadership", "Style"]
+    },
+    "Jerk with a Heart of Gold": {
+      attrs: ["Brawn", "Smooth"],
+      quote: "“No, I told you, don't even think about it... Don't look at me like that though!”",
+      desc: "You're impudent, unreasonable, and far too sure of yourself. You mock your friends or flirt with everyone. Sometimes you're unbearable but, deep down, you care.",
+      feats: ["Heartbreaker", "Martial Arts", "Parkour", "Silver Tongue"],
+      skills: ["Fight", "Survival", "Flirt", "Speech", "Style", "Dexterity", "Stealth", "Streetwise"]
+    },
+    "Last Boy Scout / Girl Scout": {
+      attrs: ["Brawn", "Nerves"],
+      quote: "“Let me help you, it's no trouble at all.”",
+      desc: "They don't make heroes like you anymore. You have good morals and an old-school education. You face your mission with determination, a positive attitude, and a pinch of naivety.",
+      feats: ["Hard to Kill", "Hunter", "Military Background", "Selfless"],
+      skills: ["Endure", "Stunt", "Cool", "Shoot", "Survival", "Flirt", "Fix", "Stealth"]
+    },
+    "Leader": {
+      attrs: ["Nerves", "Focus"],
+      quote: "“Cover me, I'm going in.”",
+      desc: "You're always on the first line, ready to lead by example and take matters into your own hands. Even at the most difficult of times, you're steady and reliable, a real touchstone for your friends.",
+      feats: ["Always Prepared", "Get Down!", "Head on a Swivel", "Mastermind"],
+      skills: ["Endure", "Cool", "Shoot", "Survival", "Leadership", "Detect", "Heal", "Know"]
+    },
+    "Lone Wolf": {
+      attrs: ["Brawn", "Crime"],
+      quote: "“Go to hell! Leave me alone.”",
+      desc: "You come off to strangers as abrasive and rude, good at keeping others at arm's length, but your friends know they can rely on you. You live on your own, possibly in close contact with nature.",
+      feats: ["Archer", "Head on a Swivel", "Martial Arts", "That's All?"],
+      skills: ["Force", "Fight", "Stunt", "Cool", "Survival", "Flirt", "Leadership", "Streetwise"]
+    },
+    "Mentor": {
+      attrs: ["Smooth", "Focus"],
+      quote: "“We do not choose the hand we are dealt. But we can choose how to play our cards.”",
+      desc: "People like you always know the right thing to say to comfort, move, or encourage others. Sometimes you're too strict, but you're the parent-figure everyone needs.",
+      feats: ["Always Prepared", "Mastermind", "Pep Talk", "Silver Tongue"],
+      skills: ["Endure", "Cool", "Survival", "Leadership", "Speech", "Heal", "Know", "Awareness"]
+    },
+    "Neurotic Geek": {
+      attrs: ["Focus", "Crime"],
+      quote: "“That's not how this works, dammit. I've told you: it takes time!”",
+      desc: "You're a real nerd. Computers, comics, and pop culture have no secrets for you... Unfortunately, none of your friends know what you're even talking about.",
+      feats: ["Hacker", "Intuition", "Outsmart", "Scientist"],
+      skills: ["Drive", "Speech", "Detect", "Fix", "Know", "Awareness", "Dexterity", "Stealth"]
+    },
+    "Party Killer": {
+      attrs: ["Nerves", "Crime"],
+      quote: "“This time, we do everything by the book. No mistakes.”",
+      desc: "When everyone else is hyped, you always know how to ruin the moment. You're cynical or fussy, and you like to have the last word in every discussion. Loving you doesn't come easy.",
+      feats: ["Head on a Swivel", "Marksman", "Mastermind", "Pep Talk"],
+      skills: ["Force", "Stunt", "Cool", "Shoot", "Leadership", "Awareness", "Stealth", "Streetwise"]
+    },
+    "Trusty Sidekick": {
+      attrs: ["Nerves", "Focus"],
+      quote: "“All set! What would you do without me?”",
+      desc: "There's one person you really care about in your life. You've decided to stick by their side, and have become the perfect wingman, a trusted friend worth more than any treasure.",
+      feats: ["Get Down!", "Mechanic", "Physician", "Proven Driver"],
+      skills: ["Drive", "Shoot", "Survival", "Speech", "Heal", "Fix", "Dexterity", "Stealth"]
+    },
+    "Vigilante": {
+      attrs: ["Brawn", "Focus"],
+      quote: "“This city is sick, and I am the cure.”",
+      desc: "You've stood to watch while the law failed to solve the problems of your city. In the end, you decided to intervene and sort out things the hard way. Your methods and morals are borderline at best.",
+      feats: ["Intimidation", "Martial Arts", "Parkour", "Shadow"],
+      skills: ["Fight", "Stunt", "Leadership", "Detect", "Fix", "Awareness", "Stealth", "Streetwise"]
+    }
   },
-  feats:{
-    'Always Prepared':'[Quick Action] Take out or retrieve a useful item, information, or small weapon.',
-    'Archer':'Free Re-roll when using, repairing, evaluating, or handling a bow.',
-    'Artist':'Choose an art-form. Free Re-roll for all rolls regarding your chosen art-form.',
-    'Bodybuilder':'Free Re-roll when lifting, carrying, or breaking something.',
-    'Car Jump':'[Full Turn] While driving, jump over an obstacle or gain +2 Speed. Ride loses 1 Armor on landing.',
-    'Cash Flow':'Start with 3 Cash. Gain 1 Cash at the beginning of each Session.',
-    'Combo':'After hitting an Enemy, spend 1 Adrenaline to deal +1 Grit. Can chain for more.',
-    'Counter':'React by rolling Brawn+Fight instead. Ignore all -1s from Conditions.',
-    'Crazy Stunt':'[Full Turn] Destroy your ride and flip a coin. Heads: 1 Need box. Tails: 5 Need boxes.',
-    'Detective':'Free Re-roll when looking for clues, following trails, or searching a room.',
-    'Full Throttle!':'Ignore penalties from Nervous Condition and Top Speed. Once per chase, gain 1 Adrenaline at Top Speed.',
-    'Flying Kick':'Attack at Close/Medium Range, +1 to roll. Can attack at Close Range bare-handed without Adrenaline.',
-    'Get Down!':'[Full Turn] You and another Hero quickly hide or dodge without rolling dice.',
-    'Gunslinger':'Free Re-roll when using, repairing, evaluating, or handling a pistol or revolver.',
-    'Hacker':'Free Re-roll for all rolls about computers, hacking, or bypassing IT security.',
-    'Hard to Kill':'When you fill in your Bad Box, gain 1 Adrenaline and +1 to your next roll.',
-    'Head on a Swivel':'Free Re-roll when preempting dangers/ambushes or locating lurking enemies.',
-    'Heartbreaker':'Free Re-roll when seducing or making a good impression on others.',
-    'High Culture':'Free Re-roll for rolls to recall info about culture, literature, history, and geography.',
-    'Hunter':'Free Re-roll when following/hunting an animal, finding bearings, or hiding in the wilds.',
-    'Intimidation':'Free Re-roll when intimidating or interrogating somebody.',
-    'Intuition':'[Quick Action] Ask Director for a clue/suggestion, or find the Weak Spot of an Enemy.',
-    "I'll Make a Phone Call":'[Full Turn] Call a contact for info, a favor, a ride, or up to 3 Cash. Receive it next Time-Out.',
-    'Knife Thrower':'Gain +1 when using a throwing weapon.',
-    'Lie to Me':'Free Re-roll for rolls to understand intentions or spot lies.',
-    'Lockpick':'Free Re-roll when trying to pick any lock, door, or closed container.',
-    'Marksman':'Free Re-roll when using, repairing, evaluating, or handling a rifle, shotgun, or machine gun.',
-    'Martial Arts':'Free Re-roll for all Action and Reaction Rolls when fighting unarmed.',
-    'Master of Disguise':'Free Re-roll for rolls to disguise yourself, go unnoticed, or take on another identity.',
-    'Mastermind':'Repeat one roll of any kind. Ignore all -1s from Conditions and circumstances.',
-    'Mechanic':'Free Re-roll when building or repairing Rides and other gear.',
-    'Military Background':'Free Re-roll for rolls about military knowledge, coordinating strategy, or recalling training.',
-    'Outsmart':'Make any Action or Reaction Roll using Know instead of the required Skill.',
-    'Parkour':'Free Re-roll when jumping, performing feats of acrobatics, or breaking a fall.',
-    'Pep Talk':'Free Re-roll when inspiring or coordinating others.',
-    'Physician':'Free Re-roll for rolls to find diagnosis, operate on someone, or remove physical Conditions.',
-    'Pickpocket':'Free Re-roll when stealing something from somebody.',
-    'Proven Driver':'Choose one type of ride. Free Re-roll when driving, repairing, or evaluating that type.',
-    'Punch Reload':'[Quick Action] Once per combat, after failing a Reaction Roll, stand back up and gain 1 Adrenaline.',
-    'Reporter':'Free Re-roll for rolls to interview people, gain information, and find contacts.',
-    'Scientist':'Choose a STEM discipline. Free Re-roll for all rolls regarding your chosen discipline.',
-    'Selfless':'Free Re-roll when defending/saving others, or when acting selflessly.',
-    'Shadow':'Free Re-roll when hiding, sneaking, or tailing someone.',
-    'Silver Tongue':'Free Re-roll for rolls to lie, persuade, find a compromise, or bargain.',
-    'Spinout':'[Full Turn] All Heroes on your ride skip Reaction Turn during Chase. Coin flip: -1 or +1 Speed.',
-    "That's All?":'Free Re-roll for rolls to show courage, withstand pain, or resist threats/interrogation.',
-    'Too Young to Die':'When filling in the Bad Box, suffer no Condition. Only for Young Heroes.',
+  ages: {
+    "Young": {
+      desc: "You're a kid or a teenager, who hasn't learned the ropes yet. If you're an Agent, you're probably a recruit, and if you're a Brain, you might be in college.",
+      rules: "Choose only 1 Feat from your Role instead of 2. Gain the exclusive Feat “Too Young to Die”. Start the game with 2 Adrenaline instead of 1."
+    },
+    "Adult": {
+      desc: "You're in your best years and in top shape. You are at the perfect age to get into the action.",
+      rules: "Standard Hero. No advantages and no disadvantages."
+    },
+    "Old": {
+      desc: "The years (and miles!) are beginning to take their toll. You might be a veteran Commando or a master Fighter, and your work is not done yet.",
+      rules: "Choose 1 additional Feat from your Role or Trope, and start with 1 Experience of your choice. However, start the game with 2 Lethal Bullets in your Death Roulette instead of 1."
+    }
   },
-};
+  attrsGuide: [
+    {
+      name: "BRAWN", desc: "Use Brawn for all actions that require physical effort.",
+      skills: [
+        ["Endure", "Handle pain, keep going despite exhaustion, hold your liquor."],
+        ["Fight", "Fight enemies bare handed or in close quarters."],
+        ["Force", "Hoist, push, pull, or break things."],
+        ["Stunt", "Jump or run recklessly, dodge bullets."]
+      ]
+    },
+    {
+      name: "NERVES", desc: "You need nerves of steel for actions that require quick reflexes and steady hands.",
+      skills: [
+        ["Cool", "Keep your cool, hold still, or show courage."],
+        ["Drive", "Drive a car or bike, pilot a plane or helicopter."],
+        ["Shoot", "Shoot with pistols and rifles, throw objects with precision."],
+        ["Survival", "Find your bearings in the wilds, improvise weapons or shelter, hunt your dinner."]
+      ]
+    },
+    {
+      name: "SMOOTH", desc: "Show off how smooth you are whenever you have to interact with other people or manipulate them.",
+      skills: [
+        ["Flirt", "Seduce someone or use your charm."],
+        ["Leadership", "Inspire, give orders, or intimidate people."],
+        ["Speech", "Persuade or deceive someone, or carry out negotiations."],
+        ["Style", "Show style and elegance, clean up nice, or prove your artistic talent."]
+      ]
+    },
+    {
+      name: "FOCUS", desc: "You'll need focus to concentrate, to notice details, and to recall memories and knowledge.",
+      skills: [
+        ["Detect", "Find clues and intel, notice details, sniff out lies."],
+        ["Fix", "Fix a computer or a car, turn off the security system, or hack into a server."],
+        ["Heal", "Give first aid or comfort someone."],
+        ["Know", "Remember information you learned, recall details and other useful knowledge."]
+      ]
+    },
+    {
+      name: "CRIME", desc: "Your aptitude for crime will come in handy when acting in secret or to notice incoming threats.",
+      skills: [
+        ["Awareness", "Keep your eyes and ears open, notice incoming threats."],
+        ["Dexterity", "Perform sleight of hand, steal something, pick a lock."],
+        ["Stealth", "Hide, sneak, or move quietly."],
+        ["Streetwise", "Interact with criminals, move in seedy neighborhoods, or deal with organized crime."]
+      ]
+    }
+  ],
+  feats: {
+    "Always Prepared": "[Quick Action] You take out or retrieve a useful item, a piece of information, or a small, easy-to-hide weapon.",
+    "Archer": "Gain a Free Re-roll when using, repairing, evaluating, or handling a bow.",
+    "Artist": "Choose an art-form (dancing, singing, painting, etc.). Gain a Free Re-roll for all rolls regarding your chosen art-form.",
+    "Bodybuilder": "Gain a Free Re-roll when lifting, carrying, or breaking something.",
+    "Car Jump": "[Full Turn] While driving, jump over something to automatically pass an obstacle/barrier, or gain +2 Speed during a Chase. Upon landing, the ride loses 1 Armor. (Land/water rides only, not flying).",
+    "Cash Flow": "Start the game with 3 Cash. Gain 1 Cash at the beginning of each Session (unless imprisoned or lost in the middle of nowhere).",
+    "Combo": "After hitting an Enemy, spend 1 Adrenaline to deal 1 additional Grit. You can spend several to continue the combo and deal additional damage.",
+    "Counter": "React against an Enemy by rolling Brawn+Fight instead of the requested Skill. Ignore all -1s from Conditions and circumstances.",
+    "Crazy Stunt": "[Full Turn] While driving, destroy your ride and flip a coin. Heads: Director fills in 1 Need box. Tails: Director fills in 5 Need boxes. If all Need boxes are full, you win the chase.",
+    "Detective": "Gain a Free Re-roll when looking for clues, following trails, or searching a room.",
+    "Full Throttle!": "Behind the wheel of a ride, ignore penalties from the Nervous Condition and Top Speed. Once per chase, when you reach Top Speed, gain 1 Adrenaline.",
+    "Flying Kick": "Attack an Enemy within Close or Medium Range, gain +1 to the roll. You can always attack within Close Range bare-handed without spending Adrenaline.",
+    "Get Down!": "[Full Turn] You and another Hero quickly hide, dodge a hail of bullets, or avoid being run over without needing to roll the dice.",
+    "Gunslinger": "Gain a Free Re-roll when using, repairing, evaluating, or handling a pistol or revolver.",
+    "Hacker": "Gain a Free Re-roll for all rolls about computers, to hack a system, or to bypass IT security measures.",
+    "Hard to Kill": "When you fill in your Bad Box, you gain 1 Adrenaline and +1 to your next roll.",
+    "Head on a Swivel": "Gain a Free Re-roll when preempting dangers or ambushes, or trying to locate lurking enemies.",
+    "Heartbreaker": "Gain a Free Re-roll when seducing or making a good impression on others.",
+    "High Culture": "Gain a Free Re-roll for all rolls to recall information about general culture, literature, history, and geography.",
+    "Hunter": "Gain a Free Re-roll for all rolls made to follow or hunt an animal, to find your bearings, or to hide while in the wilds.",
+    "Intimidation": "Gain a Free Re-roll when intimidating or interrogating somebody.",
+    "Intuition": "[Quick Action] Ask the Director to give you a clue or suggestion, or find the Weak Spot of an Enemy.",
+    "I'll Make a Phone Call": "[Full Turn] Call one of your contacts asking for information, a favor, a ride, or up to 3 Cash. You gain whatever you asked for during the next Time-Out.",
+    "Knife Thrower": "Gain +1 when using a throwing weapon.",
+    "Lie to Me": "Gain a Free Re-roll for all rolls made to understand somebody's intentions or to spot lies.",
+    "Lockpick": "Gain a Free Re-roll when trying to pick any lock, door, or closed container.",
+    "Marksman": "Gain a Free Re-roll when using, repairing, evaluating, or handling a rifle, shotgun, sub-machine, or machine gun.",
+    "Martial Arts": "Gain a Free Re-roll for all Action and Reaction Rolls made when fighting unarmed.",
+    "Master of Disguise": "Gain a Free Re-roll for all rolls made to disguise yourself, to go unnoticed, or to take on someone else's identity.",
+    "Mastermind": "Repeat one roll of any kind. Ignore all -1s from Conditions and circumstances.",
+    "Mechanic": "Gain a Free Re-roll when building or repairing Rides and other gear.",
+    "Military Background": "Gain a Free Re-roll for all rolls about military knowledge, for coordinating a strategy, or when recalling your training.",
+    "Outsmart": "Make an Action or Reaction Roll of any kind using Know instead of the required Skill.",
+    "Parkour": "Gain a Free Re-roll when jumping, performing feats of acrobatics, or breaking a fall.",
+    "Pep Talk": "Gain a Free Re-roll when inspiring or coordinating others.",
+    "Physician": "Gain a Free Re-roll for all rolls made to find a diagnosis, to operate on someone
 
 // ===== DB MODAL =====
-function showDB(tab){
-  const old=document.getElementById('dbModal');if(old)old.remove();
-  const ov=document.createElement('div');ov.className='modal-ov';ov.id='dbModal';
-  ov.onclick=e=>{if(e.target===ov)ov.remove();};
-  const box=document.createElement('div');box.className='modal-box';box.style.maxWidth='680px';
-  box.innerHTML=`<button onclick="document.getElementById('dbModal').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 10px;font-size:13px;">✕</button>
+function showDB(tab) {
+  const old = document.getElementById('dbModal');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.className = 'modal-ov';
+  ov.id = 'dbModal';
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  const box = document.createElement('div');
+  box.className = 'modal-box';
+  box.style.maxWidth = '720px';
+  box.innerHTML = `<button onclick="document.getElementById('dbModal').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 10px;font-size:13px;">✕</button>
     <div class="db-tab-bar">
-      <button class="db-tab ${tab==='roles'?'active':''}" onclick="showDB('roles')">ROLES</button>
-      <button class="db-tab ${tab==='tropes'?'active':''}" onclick="showDB('tropes')">TROPES</button>
-      <button class="db-tab ${tab==='feats'?'active':''}" onclick="showDB('feats')">FEATS (${Object.keys(DB.feats).length})</button>
+      <button class="db-tab ${tab === 'roles' ? 'active' : ''}" onclick="showDB('roles')">ROLES</button>
+      <button class="db-tab ${tab === 'tropes' ? 'active' : ''}" onclick="showDB('tropes')">TROPES</button>
+      <button class="db-tab ${tab === 'feats' ? 'active' : ''}" onclick="showDB('feats')">FEATS (${Object.keys(DB.feats).length})</button>
+      <button class="db-tab ${tab === 'ages' ? 'active' : ''}" onclick="showDB('ages')">AGES</button>
+      <button class="db-tab ${tab === 'skills' ? 'active' : ''}" onclick="showDB('skills')">ATTRS & SKILLS</button>
     </div>
     <div id="dbContent"></div>`;
-  ov.appendChild(box);document.body.appendChild(ov);
+  ov.appendChild(box);
+  document.body.appendChild(ov);
   renderDBContent(tab);
 }
 
-function renderDBContent(tab){
-  const el=document.getElementById('dbContent');if(!el)return;
-  el.innerHTML='';
-  if(tab==='roles'){
-    Object.entries(DB.roles).forEach(([name,r])=>{
-      const sel=S.role===name;
-      const div=document.createElement('div');div.className='db-card'+(sel?' selected':'');
-      div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;">
-        <div class="db-card-title">${name.toUpperCase()} ${sel?'✓':''}</div>
-        <div style="font-size:10px;letter-spacing:1px;color:var(--red);text-transform:uppercase;">Attr: ${r.attr}</div>
+function renderDBContent(tab) {
+  const el = document.getElementById('dbContent');
+  if (!el) return;
+  el.innerHTML = '';
+
+  if (tab === 'roles') {
+    Object.entries(DB.roles).forEach(([name, r]) => {
+      const sel = S.role === name;
+      const div = document.createElement('div');
+      div.className = 'db-card' + (sel ? ' selected' : '');
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="db-card-title">${name.toUpperCase()} ${sel ? '✓' : ''}</div>
+        <div style="font-size:11px;letter-spacing:1px;color:var(--red);font-weight:700;text-transform:uppercase;">+1 ${r.attr}</div>
       </div>
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--red);font-weight:700;margin-bottom:3px;">${r.tagline}</div>
       <div class="db-card-desc">${r.desc}</div>
-      <div style="font-size:10px;color:var(--muted);margin:3px 0;">Jobs: ${r.jobs.join(', ')}</div>
-      <div class="db-tags">${r.feats.map(f=>`<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>
-      <div style="font-size:10px;color:var(--muted);margin-top:4px;">Gear: ${r.gear.join(' · ')}</div>`;
-      div.onclick=()=>{
-        document.getElementById('role').value=name;
-        document.getElementById('job').value=r.jobs[0]||'';
-        mu();showDB('roles');
+      <div style="font-size:12px;margin:4px 0;"><strong>Jobs:</strong> ${r.jobs.join(', ')}</div>
+      <div style="font-size:11px;color:var(--muted);margin:3px 0;"><strong>Skills (+1 each):</strong> ${r.skills.join(' · ')}</div>
+      <div class="db-tags">${r.feats.map(f => `<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>
+      <div style="font-size:12px;margin-top:5px;"><strong>Gear:</strong> ${r.gear.join(' · ')}</div>
+      <div style="font-size:11px;color:#555;margin-top:4px;"><strong>Catchphrases:</strong> ${r.catchphrases.map(c => `“${c}”`).join(' / ')}</div>
+      <div style="font-size:11px;color:#555;margin-top:2px;"><strong>Flaws:</strong> ${r.flaws.join(' / ')}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;">🎬 ${r.movies}</div>`;
+      div.onclick = () => {
+        document.getElementById('role').value = name;
+        if (!document.getElementById('job').value) document.getElementById('job').value = r.jobs[0] || '';
+        mu();
+        showDB('roles');
       };
       el.appendChild(div);
     });
-  } else if(tab==='tropes'){
-    Object.entries(DB.tropes).forEach(([name,t])=>{
-      const sel=S.trope===name;
-      const div=document.createElement('div');div.className='db-card'+(sel?' selected':'');
-      div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;">
-        <div class="db-card-title">${name.toUpperCase()} ${sel?'✓':''}</div>
-        <div style="font-size:10px;letter-spacing:1px;color:var(--red);text-transform:uppercase;">${t.attrs.join(' or ')}</div>
+  } else if (tab === 'tropes') {
+    Object.entries(DB.tropes).forEach(([name, t]) => {
+      const sel = S.trope === name;
+      const div = document.createElement('div');
+      div.className = 'db-card' + (sel ? ' selected' : '');
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="db-card-title">${name.toUpperCase()} ${sel ? '✓' : ''}</div>
+        <div style="font-size:11px;letter-spacing:1px;color:var(--red);font-weight:700;text-transform:uppercase;">+1 ${t.attrs.join(' or ')}</div>
       </div>
+      <div style="font-size:12px;font-style:italic;color:var(--red);margin:2px 0;">${t.quote}</div>
       <div class="db-card-desc">${t.desc}</div>
-      <div class="db-tags">${t.feats.map(f=>`<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>`;
-      div.onclick=()=>{
-        document.getElementById('trope').value=name;
-        mu();showDB('tropes');
+      <div style="font-size:11px;color:var(--muted);margin:3px 0;"><strong>Skills (+1 each):</strong> ${t.skills.join(' · ')}</div>
+      <div class="db-tags">${t.feats.map(f => `<span class="db-tag feat-tag">⚡ ${f}</span>`).join('')}</div>`;
+      div.onclick = () => {
+        document.getElementById('trope').value = name;
+        mu();
+        showDB('tropes');
       };
       el.appendChild(div);
     });
   } else if (tab === 'feats') {
-    el.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;">กดเพื่อเพิ่ม/ลบออกจากชีท</div>';
+    el.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;">กดเพื่อเพิ่ม/ลบออกจากชีท (Role เลือก 2 · Trope เลือก 1)</div>';
     Object.entries(DB.feats).forEach(([name, desc]) => {
       const inSheet = (S.feats || []).some(f => f.n === name);
       const div = document.createElement('div');
       div.className = 'db-card' + (inSheet ? ' selected' : '');
-      div.innerHTML = `<div style="display:flex;gap:8px;align-items:flex-start;">
-        <div style="flex:1;">
-          <div class="db-card-title">${name} ${inSheet ? '✓' : ''}</div>
-          <div class="db-card-desc">${desc}</div>
-        </div>
-      </div>`;
+      div.innerHTML = `<div class="db-card-title">${name} ${inSheet ? '✓' : ''}</div><div class="db-card-desc">${desc}</div>`;
       div.onclick = () => {
         const idx = (S.feats || []).findIndex(f => f.n === name);
         const titleEl = div.querySelector('.db-card-title');
@@ -624,6 +906,32 @@ function renderDBContent(tab){
         }
         mu();
       };
+      el.appendChild(div);
+    });
+  } else if (tab === 'ages') {
+    Object.entries(DB.ages).forEach(([age, a]) => {
+      const sel = S.age === age;
+      const div = document.createElement('div');
+      div.className = 'db-card' + (sel ? ' selected' : '');
+      div.innerHTML = `<div class="db-card-title">${age.toUpperCase()} ${sel ? '✓' : ''}</div>
+        <div class="db-card-desc">${a.desc}</div>
+        <div style="font-size:12px;color:var(--red);margin-top:4px;font-weight:600;">▸ ${a.rules}</div>`;
+      div.onclick = () => {
+        document.getElementById('age').value = age;
+        mu();
+        showDB('ages');
+      };
+      el.appendChild(div);
+    });
+  } else if (tab === 'skills') {
+    el.innerHTML = '<div style="font-size:12px;color:var(--red);margin-bottom:10px;font-weight:700;">Start: All Attributes = 2 · All Skills = 1 · Role & Trope = +2 Attrs & +18 Skills · +2 Free Skill Points (Max 3)</div>';
+    DB.attrsGuide.forEach(a => {
+      const div = document.createElement('div');
+      div.className = 'db-card';
+      div.style.cursor = 'default';
+      div.innerHTML = `<div class="db-card-title">${a.name}</div>
+        <div class="db-card-desc" style="color:var(--ink);font-weight:600;margin-bottom:6px;">${a.desc}</div>
+        ${a.skills.map(([sn, sd]) => `<div style="font-size:12px;margin:2px 0;"><strong style="color:var(--red);">${sn}:</strong> ${sd}</div>`).join('')}`;
       el.appendChild(div);
     });
   }
@@ -645,8 +953,7 @@ const CONDS=[
   {n:'SCARED',a:'CRIME',pn:'BROKEN',pa:'ALL'},
 ];
 
-let S={heroName:'',role:'',trope:'',job:'',age:'',flaw:'',catchphrase:'',player:'',portrait:null,mission:'',exps:['','','',''],spotlight:false,attrs:{brawn:1,nerves:1,smooth:1,focus:1,crime:1},skills:{},adrenaline:1,grit:0,conds:Array(10).fill(false),death:'1',cash:0,storage:'',rideName:'',rideSpeed:0,feats:[],gear:[],contacts:[],cloudId:null};
-let saved=true;
+let S={heroName:'',role:'',trope:'',job:'',age:'',flaw:'',catchphrase:'',player:'',portrait:null,mission:'',exps:['','','',''],spotlight:false,attrs:{brawn:2,nerves:2,smooth:2,focus:2,crime:2},skills:{Endure:1,Fight:1,Force:1,Stunt:1,Cool:1,Drive:1,Shoot:1,Survival:1,Flirt:1,Leadership:1,Speech:1,Style:1,Detect:1,Fix:1,Heal:1,Know:1,Awareness:1,Dexterity:1,Stealth:1,Streetwise:1},adrenaline:1,grit:0,conds:Array(10).fill(false),death:'1',cash:0,storage:'',rideName:'',rideSpeed:0,feats:[],gear:[],contacts:[],cloudId:null};let saved=true;
 
 function buildSpotlightTrack(){
   const t=document.getElementById('spotlightTrack');if(!t)return;t.innerHTML='';
