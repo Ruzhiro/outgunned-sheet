@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OUTGUNNED — Character Sheet</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow:wght@300;400;500&family=Quintessential&display=swap" rel="stylesheet"><style>
 :root {
   --red: #c0171f;
   --dark-red: #8a0f15;
@@ -251,6 +250,42 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
 .sheet.readonly #speedTrack div, .sheet.readonly .portrait-box { pointer-events: none !important; cursor: default !important; }
 .sheet.readonly .add-btn, .sheet.readonly .del, .sheet.readonly .portrait-del { display: none !important; }
 
+/* ═══ THEME: CLOAK & DAGGER (ORANGE) ═══ */
+body.theme-cd {
+  --red: #c9680b;
+  --dark-red: #8c4505;
+}
+body.theme-cd .topbar-logo { font-family: 'Quintessential', serif; letter-spacing: 1px; font-size: 22px; }
+body.theme-cd .portrait-wm { font-family: 'Quintessential', serif; font-size: 18px; letter-spacing: 0.5px; color: var(--ink); }
+body.theme-cd .portrait-wm span { color: var(--red); }
+
+body.theme-cd .attr-hd {
+  background: transparent; color: var(--red); clip-path: none;
+  font-family: 'Quintessential', serif; font-size: 22px; letter-spacing: 0;
+  padding: 2px 6px; justify-content: flex-start; gap: 10px;
+}
+body.theme-cd .ap { border-color: var(--red); }
+body.theme-cd .ap.on { background: var(--red); }
+
+body.theme-cd .grit-title,
+body.theme-cd .adr-title,
+body.theme-cd .sec-title {
+  font-family: 'Quintessential', serif; letter-spacing: 0.5px; font-size: 21px;
+}
+body.theme-cd .red-banner {
+  background: transparent; color: var(--red); clip-path: none;
+  font-family: 'Quintessential', serif; font-size: 21px; letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--red); padding: 0 4px 2px;
+}
+body.theme-cd .gear-hd {
+  background: transparent; color: var(--red); clip-path: none;
+  border-bottom: 2px solid var(--red); padding: 0 4px 2px;
+}
+body.theme-cd .gear-hd .box-title { font-family: 'Quintessential', serif; font-size: 21px; letter-spacing: 0.5px; }
+body.theme-cd .gear-hd .range-hd { color: var(--muted); }
+body.theme-cd .gear-hd button { background: var(--red) !important; color: white !important; }
+body.theme-cd .feat-item { border-color: var(--red); }
+body.theme-cd .storage-ta { border-color: var(--red); }
 /* MOBILE */
 @media (max-width: 960px) {
   .sheet { grid-template-columns: 1fr; background-image: none; margin: 8px; }
@@ -263,8 +298,11 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
 <body>
 
 <div class="topbar">
-  <div class="topbar-logo">OUT<span>■</span>GUNNED</div>
-  <span style="color:#555;font-size:10px;letter-spacing:1px;">CHARACTER SHEET</span>
+  <div class="topbar-logo" id="topbarLogo">OUT<span>■</span>GUNNED</div>
+  <select id="themeSelect" onchange="setTheme(this.value)" style="background:#2a2520;color:#fff;border:1px solid #555;padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;">
+    <option value="default">🎬 OUTGUNNED (Red)</option>
+    <option value="cd">⚔️ CLOAK & DAGGER (Orange)</option>
+  </select>
   <span class="save-st" id="saveStatus">● UNSAVED</span>
   <button class="btn btn-red" onclick="saveToCloud()">☁️ SAVE & SHARE</button>
   <button class="btn btn-ghost" onclick="saveData()">LOCAL</button>
@@ -286,7 +324,7 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
           <img id="portraitImg" style="display:none">
           <button class="portrait-del" onclick="removePortrait(event)">✕</button>
         </div>
-        <div class="portrait-wm">OUT<span>GUNNED</span></div>
+        <div class="portrait-wm" id="portraitWm">OUT<span>GUNNED</span></div>
         <input type="file" id="pi" accept="image/*" style="display:none" onchange="loadPortrait(event)">
       </div>
 
@@ -394,7 +432,7 @@ body { background: #221e1a; font-family: 'Barlow Condensed', sans-serif; min-hei
     <div class="gear-section">
       <div class="gear-hd">
         <div style="display:flex;align-items:center;gap:8px;">
-          <div class="box-title">GUNS & GEAR</div>
+          <div class="box-title" id="gearTitle">GUNS & GEAR</div>
           <button onclick="showDB('gear')" style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;background:white;border:none;color:var(--red);cursor:pointer;padding:1px 7px;font-weight:700;">+ FROM DB</button>
         </div>
         <div class="range-hd"><span>Mel</span><span>Cls</span><span>Med</span><span>Lng</span></div>
@@ -1326,7 +1364,24 @@ function gather(){
   S.contacts=[...document.querySelectorAll('#contactsList .contact-item')].map(r=>{const b=r.querySelector('.cbadge');const inp=r.querySelectorAll('input');return{t:b.textContent,n:inp[0].value,no:inp[1].value};});
 }
 
+function setTheme(theme, skipMu = false) {
+  const isCD = theme === 'cd';
+  document.body.classList.toggle('theme-cd', isCD);
+  S.theme = isCD ? 'cd' : 'default';
+  const sel = document.getElementById('themeSelect');
+  if (sel) sel.value = S.theme;
+  const topLogo = document.getElementById('topbarLogo');
+  if (topLogo) topLogo.innerHTML = isCD ? 'Cloak <span>&</span> Dagger' : 'OUT<span>■</span>GUNNED';
+  const wm = document.getElementById('portraitWm');
+  if (wm) wm.innerHTML = isCD ? 'Cloak <span>& Dagger</span>' : 'OUT<span>GUNNED</span>';
+  const sp = document.getElementById('spotlightInner');
+  if (sp) sp.textContent = isCD ? '⚔️' : '🎬';
+  const gt = document.getElementById('gearTitle');
+  if (gt) gt.textContent = isCD ? 'Weapons & Gear' : 'GUNS & GEAR';
+  if (!skipMu) mu();
+}  
 function applyState(){
+  setTheme(S.theme || 'default', true);
   ['heroName','role','trope','job','flaw','catchphrase','player','mission','storage','rideName'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=S[id]||'';});
   document.getElementById('age').value=S.age||'';
   applyPortrait();renderAttrs();
