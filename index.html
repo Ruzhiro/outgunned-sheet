@@ -598,18 +598,6 @@ function renderDBContent(tab){
 }
 
 // ===== CORE DATA =====
-const ROLES={
-  'The Commando':{attr:'Brawn',skills:['Endure','Fight','Force','Cool','Shoot','Survival','Leadership','Fix','Awareness','Stealth'],feats:['Hard to Kill','Hunter','Intimidation','Marksman','Military Background',"That's All?"],gear:['Knife','Telephone or Radio','Weapon of your choice']},
-  'The Fighter':{attr:'Brawn',skills:['Endure','Fight','Force','Stunt','Cool','Flirt','Leadership','Style','Heal','Dexterity'],feats:['Combo','Counter','Flying Kick','Hard to Kill','Martial Arts','Punch Reload'],gear:['One 1$ item of your choice']},
-  'The Ace':{attr:'Nerves',skills:['Stunt','Cool','Drive','Shoot','Flirt','Style','Fix','Awareness','Dexterity','Streetwise'],feats:['Car Jump','Crazy Stunt','Full Throttle!','Mechanic','Proven Driver','Spinout'],gear:['Ride with Speed 1','Pistol or Shotgun']},
-  'The Agent':{attr:'Nerves',skills:['Endure','Fight','Force','Cool','Shoot','Survival','Leadership','Fix','Awareness','Stealth'],feats:['Get Down!','Gunslinger','Hard to Kill','Lie to Me','Pep Talk','Selfless'],gear:['Pistol','Handcuffs','Badge','Telephone or Radio']},
-  'The Face':{attr:'Smooth',skills:['Flirt','Leadership','Speech','Style','Detect','Heal','Know','Dexterity','Stealth','Streetwise'],feats:['Artist','Cash Flow','Heartbreaker','High Culture','Master of Disguise','Silver Tongue'],gear:['Elegant Clothes','Precious item of choice']},
-  'The Nobody':{attr:'Smooth',skills:['Fight','Shoot','Survival','Leadership','Speech','Detect','Fix','Heal','Know','Dexterity'],feats:["I'll Make a Phone Call",'Lie to Me','Mechanic','Physician','Proven Driver','Silver Tongue'],gear:['1$ item or old Ride Speed 0']},
-  'The Brain':{attr:'Focus',skills:['Drive','Leadership','Speech','Style','Detect','Fix','Heal','Know','Dexterity','Stealth'],feats:['Hacker','High Culture','Intuition','Mastermind','Outsmart','Scientist'],gear:['Portable Computer','Notebook','Pencil']},
-  'The Sleuth':{attr:'Focus',skills:['Endure','Stunt','Cool','Drive','Shoot','Detect','Know','Awareness','Stealth','Streetwise'],feats:['Detective',"I'll Make a Phone Call",'Intimidation','Marksman','Reporter','Shadow'],gear:['1$ item','Pistol or Rifle or Shotgun']},
-  'The Criminal':{attr:'Crime',skills:['Force','Stunt','Drive','Shoot','Survival','Speech','Awareness','Dexterity','Stealth','Streetwise'],feats:['Always Prepared','Gunslinger',"I'll Make a Phone Call",'Lockpick','Pickpocket','Silver Tongue'],gear:['Pistol','Knife or Lockpicking Set or Handcuffs']},
-  'The Spy':{attr:'Crime',skills:['Endure','Fight','Stunt','Cool','Drive','Shoot','Flirt','Detect','Awareness','Stealth'],feats:['Gunslinger','Heartbreaker','Martial Arts','Master of Disguise','Parkour','Shadow'],gear:['Elegant Clothes','Pistol with Silencer','Item of Choice']},
-};
 const ATTRS=[
   {key:'brawn', name:'BRAWN', skills:['Endure','Fight','Force','Stunt']},
   {key:'nerves',name:'NERVES',skills:['Cool','Drive','Shoot','Survival']},
@@ -687,19 +675,71 @@ function tapCond(i){S.conds[i]=!S.conds[i];document.querySelector(`.cc[data-i="$
 function tapDeath(v){S.death=S.death===v?null:v;document.querySelectorAll('.dr-pip').forEach(d=>d.classList.toggle('on',d.dataset.v===v&&S.death===v));mu();}
 function tapCash(i){S.cash=S.cash>=i?i-1:i;document.querySelectorAll('.cash-pip').forEach(p=>p.classList.toggle('on',parseInt(p.dataset.i)<=S.cash));mu();}
 function tapSpeed(v){S.rideSpeed=S.rideSpeed===v?null:v;document.querySelectorAll('.spd-pip').forEach(p=>p.classList.toggle('on',parseInt(p.dataset.v)===S.rideSpeed));mu();}
-function toggleSpotlight(){S.spotlight=!S.spotlight;document.getElementById('spotlightInner').classList.toggle('on',S.spotlight);mu();}
+function toggleSpotlight() {
+  if (!isOwner) return;
+  S.spotlightCount = (S.spotlightCount || 0) > 0 ? 0 : 1;
+  renderSpotlight();
+  mu();
+}
+function addFeat(n = '', d = '') {
+  const l = document.getElementById('featsList');
+  const r = document.createElement('div');
+  r.className = 'feat-item';
+  r.innerHTML = `<input class="feat-n" placeholder="FEAT NAME" oninput="mu()"><input class="feat-d" placeholder="effect..." oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;
+  r.querySelector('.feat-n').value = n;
+  r.querySelector('.feat-d').value = d;
+  l.appendChild(r);
+}
 
-function addFeat(n='',d=''){const l=document.getElementById('featsList'),r=document.createElement('div');r.className='feat-item';r.innerHTML=`<input class="feat-n" placeholder="FEAT NAME" value="${n}" oninput="mu()"><input class="feat-d" placeholder="effect..." value="${d}" oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;l.appendChild(r);}
-function addGear(n='',m='',c='',md='',lg=''){const l=document.getElementById('gearList'),r=document.createElement('div');r.className='gear-item';r.innerHTML=`<input class="gear-n" placeholder="WEAPON / ITEM" value="${n}" oninput="mu()"><input class="rng" value="${m}" placeholder="-" oninput="mu()"><input class="rng" value="${c}" placeholder="-" oninput="mu()"><input class="rng" value="${md}" placeholder="-" oninput="mu()"><input class="rng" value="${lg}" placeholder="-" oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;l.appendChild(r);}
-function addContact(t='Ally',n='',no=''){const l=document.getElementById('contactsList'),r=document.createElement('div');r.className='contact-item';const cls=t==='Ally'?'b-ally':t==='Rival'?'b-rival':'b-contact';r.innerHTML=`<span class="cbadge ${cls}">${t}</span><input class="contact-inp" placeholder="Name" value="${n}" oninput="mu()"><input class="contact-inp notes" placeholder="Notes..." value="${no}" oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;l.appendChild(r);}
+function addGear(n = '', m = '', c = '', md = '', lg = '') {
+  const l = document.getElementById('gearList');
+  const r = document.createElement('div');
+  r.className = 'gear-item';
+  r.innerHTML = `<input class="gear-n" placeholder="WEAPON / ITEM" oninput="mu()"><input class="rng" placeholder="-" oninput="mu()"><input class="rng" placeholder="-" oninput="mu()"><input class="rng" placeholder="-" oninput="mu()"><input class="rng" placeholder="-" oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;
+  const inputs = r.querySelectorAll('input');
+  [n, m, c, md, lg].forEach((val, idx) => inputs[idx].value = val);
+  l.appendChild(r);
+}
 
-function loadPortrait(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{S.portrait=ev.target.result;applyPortrait();mu();};r.readAsDataURL(f);}
+function addContact(t = 'Ally', n = '', no = '') {
+  const l = document.getElementById('contactsList');
+  const r = document.createElement('div');
+  r.className = 'contact-item';
+  const cls = t === 'Ally' ? 'b-ally' : t === 'Rival' ? 'b-rival' : 'b-contact';
+  r.innerHTML = `<span class="cbadge ${cls}">${t}</span><input class="contact-inp" placeholder="Name" oninput="mu()"><input class="contact-inp notes" placeholder="Notes..." oninput="mu()"><button class="del" onclick="this.parentElement.remove();mu()">✕</button>`;
+  const inputs = r.querySelectorAll('input');
+  inputs[0].value = n;
+  inputs[1].value = no;
+  l.appendChild(r);
+}
+
+function loadPortrait(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 400;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      S.portrait = canvas.toDataURL('image/jpeg', 0.78);
+      applyPortrait();
+      mu();
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
 function applyPortrait(){const img=document.getElementById('portraitImg'),ph=document.getElementById('portraitPh');if(S.portrait){img.src=S.portrait;img.style.display='block';ph.style.display='none';}else{img.style.display='none';ph.style.display='flex';}}
 function removePortrait(e){e.stopPropagation();S.portrait=null;document.getElementById('pi').value='';applyPortrait();mu();}
 
 function showRoleModal(){
   const rn=document.getElementById('role').value;if(!rn){showToast('Select a Role first');return;}
-  const role=ROLES[rn];if(!role)return;
+  const role=DB.roles[rn];if(!role)return;
   const old=document.getElementById('rm');if(old)old.remove();
   const ov=document.createElement('div');ov.className='modal-ov';ov.id='rm';ov.onclick=e=>{if(e.target===ov)ov.remove();};
   ov.innerHTML=`<div class="modal-box"><button onclick="document.getElementById('rm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl">${rn.toUpperCase()}</div><div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Key Attribute: <strong style="color:var(--red);">${role.attr}</strong></div><div class="modal-st">Skills</div><div class="tag-list">${role.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 2)</div><div class="tag-list">${role.feats.map(f=>`<span class="tag">${f}</span>`).join('')}</div><div class="modal-st">Starting Gear</div>${role.gear.map(g=>`<div style="font-size:12px;color:var(--ink);padding:2px 0;">▸ ${g}</div>`).join('')}</div>`;
@@ -733,17 +773,88 @@ function applyState(){
   saved=true;document.getElementById('saveStatus').textContent='● SAVED';document.getElementById('saveStatus').className='save-st saved';
 }
 
-async function saveToCloud(){
-  gather();const{portrait,...rest}=S;const payload={name:S.heroName||'Unnamed',data:JSON.stringify(rest),portrait:S.portrait||''};
-  if(S.cloudId){const res=await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${S.cloudId}`,{method:'PATCH',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(payload)});if(res.ok){gather();localStorage.setItem('og_char',JSON.stringify(S));showToast('Saved to cloud! ☁️');updateSaved();}else showToast('Save failed');}
-  else{const res=await fetch(`${SB_URL}/rest/v1/Characters`,{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify(payload)});if(res.ok){const d=await res.json();S.cloudId=d[0].id;isOwner=true;localStorage.setItem('og_owner_'+S.cloudId,'true');gather();localStorage.setItem('og_char',JSON.stringify(S));navigator.clipboard.writeText(location.origin+location.pathname+'?id='+S.cloudId).catch(()=>{});showToast('Saved! Link copied ✅');updateSaved();subscribeRealtime(S.cloudId);}else showToast('Save failed');}
+function genKey() {
+  return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 }
-async function loadFromCloud(id){
-  const res=await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${id}`,{headers:H});if(!res.ok)return;const d=await res.json();if(!d.length)return;
-  const row=d[0];const p=JSON.parse(row.data);p.portrait=row.portrait;p.cloudId=row.id;S=p;
-  isOwner=localStorage.getItem('og_owner_'+id)==='true';applyState();subscribeRealtime(id);
-  if(isOwner){showToast('Your sheet loaded ✏️');document.getElementById('saveStatus').textContent='● OWNER MODE';document.getElementById('saveStatus').className='save-st saved';}
-  else{showToast('Viewing sheet (read-only) 👁️');document.getElementById('saveStatus').textContent='● VIEWING (read-only)';document.getElementById('saveStatus').className='save-st';document.querySelectorAll('input,textarea,select').forEach(el=>{el.setAttribute('readonly','true');el.style.pointerEvents='none';});document.querySelectorAll('button:not(#viewOnlyOk)').forEach(el=>{if(!el.classList.contains('portrait-del'))el.style.pointerEvents='none';});}
+
+async function saveToCloud() {
+  gather();
+  if (!S.editKey) S.editKey = genKey();
+  const { portrait, ...rest } = S;
+  const payload = {
+    name: S.heroName || 'Unnamed',
+    data: JSON.stringify(rest),
+    portrait: S.portrait || ''
+  };
+
+  try {
+    if (S.cloudId) {
+      const res = await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${S.cloudId}`, {
+        method: 'PATCH',
+        headers: { ...H, 'Prefer': 'return=representation' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error();
+      localStorage.setItem('og_char', JSON.stringify(S));
+      showToast('Saved to cloud! ☁️');
+      updateSaved();
+    } else {
+      const res = await fetch(`${SB_URL}/rest/v1/Characters`, {
+        method: 'POST',
+        headers: { ...H, 'Prefer': 'return=representation' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error();
+      const d = await res.json();
+      S.cloudId = d[0].id;
+      isOwner = true;
+      localStorage.setItem('og_owner_' + S.cloudId, S.editKey);
+      localStorage.setItem('og_char', JSON.stringify(S));
+
+      const editUrl = `${location.origin}${location.pathname}?id=${S.cloudId}&key=${S.editKey}`;
+      history.replaceState(null, '', `?id=${S.cloudId}&key=${S.editKey}`);
+      navigator.clipboard.writeText(editUrl).catch(() => {});
+      showToast('Saved! Edit link copied ✅');
+      updateSaved();
+      subscribeRealtime(S.cloudId);
+    }
+  } catch {
+    showToast('Save failed ⚠️');
+  }
+}
+
+async function loadFromCloud(id) {
+  const res = await fetch(`${SB_URL}/rest/v1/Characters?id=eq.${id}`, { headers: H });
+  if (!res.ok) return;
+  const d = await res.json();
+  if (!d.length) return;
+
+  const row = d[0];
+  const p = JSON.parse(row.data);
+  p.portrait = row.portrait;
+  p.cloudId = row.id;
+  S = p;
+
+  const urlKey = new URLSearchParams(location.search).get('key');
+  const localKey = localStorage.getItem('og_owner_' + id);
+  isOwner = (S.editKey && (urlKey === S.editKey || localKey === S.editKey)) || localKey === 'true';
+
+  applyState();
+  subscribeRealtime(id);
+
+  const sheetEl = document.querySelector('.sheet');
+  if (isOwner) {
+    sheetEl.classList.remove('readonly');
+    if (S.editKey) localStorage.setItem('og_owner_' + id, S.editKey);
+    showToast('Your sheet loaded ✏️');
+    document.getElementById('saveStatus').textContent = '● OWNER MODE';
+    document.getElementById('saveStatus').className = 'save-st saved';
+  } else {
+    sheetEl.classList.add('readonly');
+    showToast('Viewing sheet (read-only) 👁️');
+    document.getElementById('saveStatus').textContent = '● VIEWING (read-only)';
+    document.getElementById('saveStatus').className = 'save-st';
+  }
 }
 function saveData(){gather();localStorage.setItem('og_char',JSON.stringify(S));updateSaved();showToast('Saved locally!');}
 function loadData(){const raw=localStorage.getItem('og_char');if(!raw)return;try{S=JSON.parse(raw);applyState();}catch(e){}}
