@@ -218,6 +218,20 @@ body { background: #2a2520; font-family: 'Barlow Condensed', sans-serif; min-hei
 }
 
 /* ── 3. รองรับหน้าจอมือถือ / แท็บเล็ต ── */
+/* เส้นแนวนอนตรงกลาง (แบ่งครึ่งบน-ล่าง) */
+.sheet > div:first-child,
+.col-spotlight {
+  border-bottom: 3px solid var(--rule) !important;
+}
+
+/* เส้นแนวตั้งตรงกลาง (แบ่งครึ่งซ้าย-ขวา) */
+.sheet > div:first-child,
+.col-attrs {
+  border-right: 3px solid var(--rule) !important;
+}
+.col-grit-feats {
+  border-left: none !important; /* เอาเส้นซ้อนออก เพื่อให้ครึ่งบน-ล่างหนาเท่ากันเป๊ะ */
+}
 @media (max-width: 820px) {
   .sheet {
     grid-template-columns: 1fr !important;
