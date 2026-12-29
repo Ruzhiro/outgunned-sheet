@@ -708,113 +708,113 @@ const DB = {
   },
   ages: {
     "Young": {
-      desc: "You're a kid or a teenager, who hasn't learned the ropes yet. If you're an Agent, you're probably a recruit, and if you're a Brain, you might be in college.",
-      rules: "Choose only 1 Feat from your Role instead of 2. Gain the exclusive Feat “Too Young to Die”. Start the game with 2 Adrenaline instead of 1."
+      desc: "คุณยังเป็นเด็กหรือวัยรุ่นที่เพิ่งเข้าวงการ ถ้าเป็น Agent ก็อาจเป็นเด็กใหม่เพิ่งบรรจุ หรือถ้าเป็น Brain ก็อาจยังเรียนมหา'ลัยอยู่ เส้นทางยังอีกยาวไกล",
+      rules: "เลือก Feat จาก Role ได้แค่ 1 อย่าง (จากปกติ 2) แต่ได้ Feat พิเศษ “Too Young to Die” ฟรีทันที และเริ่มเกมด้วย 2 Adrenaline (จากปกติ 1)"
     },
     "Adult": {
-      desc: "You're in your best years and in top shape. You are at the perfect age to get into the action.",
-      rules: "Standard Hero. No advantages and no disadvantages."
+      desc: "คุณอยู่ในช่วงวัยที่ฟิตและพร้อมลุยที่สุด แม้จะมีแผลเป็นหรือเริ่มปวดหลังบ้างนิดหน่อย แต่ก็ยังลุยได้เต็มร้อย",
+      rules: "ฮีโร่มาตรฐาน ไม่มีข้อได้เปรียบหรือข้อเสียเปรียบเพิ่มเติม"
     },
     "Old": {
-      desc: "The years (and miles!) are beginning to take their toll. You might be a veteran Commando or a master Fighter, and your work is not done yet.",
-      rules: "Choose 1 additional Feat from your Role or Trope, and start with 1 Experience of your choice. However, start the game with 2 Lethal Bullets in your Death Roulette instead of 1."
+      desc: "กาลเวลาและประสบการณ์เริ่มฝากรอยไว้ คุณอาจเป็นทหารผ่านศึกหรือปรมาจารย์สายบู๊ แต่งานของคุณยังไม่จบง่ายๆ",
+      rules: "เลือก Feat เพิ่มได้อีก 1 อย่างจาก Role หรือ Trope และเริ่มเกมพร้อม Experience 1 อย่างตามใจชอบ แต่ต้องเริ่มเกมด้วยกระสุนจริง 2 นัดใน Death Roulette (จากปกติ 1)"
     }
   },
   attrsGuide: [
     {
-      name: "BRAWN", desc: "Use Brawn for all actions that require physical effort.",
+      name: "BRAWN (พละกำลัง)", desc: "ใช้สำหรับการกระทำทุกอย่างที่ต้องออกแรงกาย",
       skills: [
-        ["Endure", "Handle pain, keep going despite exhaustion, hold your liquor."],
-        ["Fight", "Fight enemies bare handed or in close quarters."],
-        ["Force", "Hoist, push, pull, or break things."],
-        ["Stunt", "Jump or run recklessly, dodge bullets."]
+        ["Endure", "ทนความเจ็บปวด ฝืนความเหนื่อยล้า คอแข็งไม่เมาง่าย"],
+        ["Fight", "ต่อสู้มือเปล่าหรือการต่อสู้ระยะประชิด"],
+        ["Force", "ยก ดัน ดึง หรือพังสิ่งของ"],
+        ["Stunt", "กระโดด วิ่งฝ่าอันตราย หรือหลบกระสุนแบบบ้าระห่ำ"]
       ]
     },
     {
-      name: "NERVES", desc: "You need nerves of steel for actions that require quick reflexes and steady hands.",
+      name: "NERVES (ประสาทสัมผัส)", desc: "ใช้สำหรับการกระทำที่ต้องอาศัยปฏิกิริยาไวและมือที่นิ่ง",
       skills: [
-        ["Cool", "Keep your cool, hold still, or show courage."],
-        ["Drive", "Drive a car or bike, pilot a plane or helicopter."],
-        ["Shoot", "Shoot with pistols and rifles, throw objects with precision."],
-        ["Survival", "Find your bearings in the wilds, improvise weapons or shelter, hunt your dinner."]
+        ["Cool", "คุมสติ นิ่งไว้ไม่ตื่นตระหนก หรือแสดงความกล้าหาญ"],
+        ["Drive", "ขับรถ ขี่มอเตอร์ไซค์ ขับเครื่องบิน หรือเฮลิคอปเตอร์"],
+        ["Shoot", "ยิงปืนพก ปืนไรเฟิล หรือปาสิ่งของอย่างแม่นยำ"],
+        ["Survival", "เอาตัวรอดในป่า หาทิศทาง ประดิษฐ์อาวุธ/ที่พัก ล่าสัตว์"]
       ]
     },
     {
-      name: "SMOOTH", desc: "Show off how smooth you are whenever you have to interact with other people or manipulate them.",
+      name: "SMOOTH (เสน่ห์และวาทศิลป์)", desc: "ใช้เมื่อต้องเข้าสังคม โน้มน้าว หรือปั่นหัวคนอื่น",
       skills: [
-        ["Flirt", "Seduce someone or use your charm."],
-        ["Leadership", "Inspire, give orders, or intimidate people."],
-        ["Speech", "Persuade or deceive someone, or carry out negotiations."],
-        ["Style", "Show style and elegance, clean up nice, or prove your artistic talent."]
+        ["Flirt", "หว่านเสน่ห์ จีบ หรือใช้แรงดึงดูดทางเพศ"],
+        ["Leadership", "ปลุกใจ สั่งการ หรือข่มขู่ให้คนอื่นทำตาม"],
+        ["Speech", "เกลี้ยกล่อม โกหก หรือเจรจาต่อรอง"],
+        ["Style", "แต่งตัวให้ดูดี วางมาดสง่างาม หรือโชว์ทักษะด้านศิลปะ"]
       ]
     },
     {
-      name: "FOCUS", desc: "You'll need focus to concentrate, to notice details, and to recall memories and knowledge.",
+      name: "FOCUS (สมาธิและปัญญา)", desc: "ใช้เมื่อต้องใช้ความคิด สังเกตรายละเอียด หรือนึกถึงความรู้เดิม",
       skills: [
-        ["Detect", "Find clues and intel, notice details, sniff out lies."],
-        ["Fix", "Fix a computer or a car, turn off the security system, or hack into a server."],
-        ["Heal", "Give first aid or comfort someone."],
-        ["Know", "Remember information you learned, recall details and other useful knowledge."]
+        ["Detect", "หาเบาะแส เก็บข้อมูล สังเกตพิรุธ หรือจับโกหก"],
+        ["Fix", "ซ่อมคอมพิวเตอร์/รถยนต์ ปิดระบบรักษาความปลอดภัย หรือแฮ็กเซิร์ฟเวอร์"],
+        ["Heal", "ปฐมพยาบาล รักษาแผล หรือปลอบประโลมจิตใจ"],
+        ["Know", "นึกข้อมูลที่เคยเรียนมา ความรู้ทั่วไป หรือประวัติศาสตร์"]
       ]
     },
     {
-      name: "CRIME", desc: "Your aptitude for crime will come in handy when acting in secret or to notice incoming threats.",
+      name: "CRIME (ไหวพริบสายมืด)", desc: "ใช้เมื่อต้องทำเรื่องลับๆ ล่อๆ หรือระวังภัยรอบตัว",
       skills: [
-        ["Awareness", "Keep your eyes and ears open, notice incoming threats."],
-        ["Dexterity", "Perform sleight of hand, steal something, pick a lock."],
-        ["Stealth", "Hide, sneak, or move quietly."],
-        ["Streetwise", "Interact with criminals, move in seedy neighborhoods, or deal with organized crime."]
+        ["Awareness", "หูตาไว สังเกตเห็นอันตรายหรือการซุ่มโจมตีล่วงหน้า"],
+        ["Dexterity", "มือเบา ล้วงกระเป๋า เล่นกล หรือสะเดาะกุญแจ"],
+        ["Stealth", "ซ่อนตัว ย่องเงียบ หรือเคลื่อนไหวโดยไม่ให้ใครรู้"],
+        ["Streetwise", "คลุกคลีกับคนในวงการมืด เอาตัวรอดในย่านอันตราย หรือดีลกับแก๊งอาชญากร"]
       ]
     }
   ],
   feats: {
-    "Always Prepared": "[Quick Action] You take out or retrieve a useful item, a piece of information, or a small, easy-to-hide weapon.",
-    "Archer": "Gain a Free Re-roll when using, repairing, evaluating, or handling a bow.",
-    "Artist": "Choose an art-form (dancing, singing, painting, etc.). Gain a Free Re-roll for all rolls regarding your chosen art-form.",
-    "Bodybuilder": "Gain a Free Re-roll when lifting, carrying, or breaking something.",
-    "Car Jump": "[Full Turn] While driving, jump over something to automatically pass an obstacle/barrier, or gain +2 Speed during a Chase. Upon landing, the ride loses 1 Armor. (Land/water rides only, not flying).",
-    "Cash Flow": "Start the game with 3 Cash. Gain 1 Cash at the beginning of each Session (unless imprisoned or lost in the middle of nowhere).",
-    "Combo": "After hitting an Enemy, spend 1 Adrenaline to deal 1 additional Grit. You can spend several to continue the combo and deal additional damage.",
-    "Counter": "React against an Enemy by rolling Brawn+Fight instead of the requested Skill. Ignore all -1s from Conditions and circumstances.",
-    "Crazy Stunt": "[Full Turn] While driving, destroy your ride and flip a coin. Heads: Director fills in 1 Need box. Tails: Director fills in 5 Need boxes. If all Need boxes are full, you win the chase.",
-    "Detective": "Gain a Free Re-roll when looking for clues, following trails, or searching a room.",
-    "Full Throttle!": "Behind the wheel of a ride, ignore penalties from the Nervous Condition and Top Speed. Once per chase, when you reach Top Speed, gain 1 Adrenaline.",
-    "Flying Kick": "Attack an Enemy within Close or Medium Range, gain +1 to the roll. You can always attack within Close Range bare-handed without spending Adrenaline.",
-    "Get Down!": "[Full Turn] You and another Hero quickly hide, dodge a hail of bullets, or avoid being run over without needing to roll the dice.",
-    "Gunslinger": "Gain a Free Re-roll when using, repairing, evaluating, or handling a pistol or revolver.",
-    "Hacker": "Gain a Free Re-roll for all rolls about computers, to hack a system, or to bypass IT security measures.",
-    "Hard to Kill": "When you fill in your Bad Box, you gain 1 Adrenaline and +1 to your next roll.",
-    "Head on a Swivel": "Gain a Free Re-roll when preempting dangers or ambushes, or trying to locate lurking enemies.",
-    "Heartbreaker": "Gain a Free Re-roll when seducing or making a good impression on others.",
-    "High Culture": "Gain a Free Re-roll for all rolls to recall information about general culture, literature, history, and geography.",
-    "Hunter": "Gain a Free Re-roll for all rolls made to follow or hunt an animal, to find your bearings, or to hide while in the wilds.",
-    "Intimidation": "Gain a Free Re-roll when intimidating or interrogating somebody.",
-    "Intuition": "[Quick Action] Ask the Director to give you a clue or suggestion, or find the Weak Spot of an Enemy.",
-    "I'll Make a Phone Call": "[Full Turn] Call one of your contacts asking for information, a favor, a ride, or up to 3 Cash. You gain whatever you asked for during the next Time-Out.",
-    "Knife Thrower": "Gain +1 when using a throwing weapon.",
-    "Lie to Me": "Gain a Free Re-roll for all rolls made to understand somebody's intentions or to spot lies.",
-    "Lockpick": "Gain a Free Re-roll when trying to pick any lock, door, or closed container.",
-    "Marksman": "Gain a Free Re-roll when using, repairing, evaluating, or handling a rifle, shotgun, sub-machine, or machine gun.",
-    "Martial Arts": "Gain a Free Re-roll for all Action and Reaction Rolls made when fighting unarmed.",
-    "Master of Disguise": "Gain a Free Re-roll for all rolls made to disguise yourself, to go unnoticed, or to take on someone else's identity.",
-    "Mastermind": "Repeat one roll of any kind. Ignore all -1s from Conditions and circumstances.",
-    "Mechanic": "Gain a Free Re-roll when building or repairing Rides and other gear.",
-    "Military Background": "Gain a Free Re-roll for all rolls about military knowledge, for coordinating a strategy, or when recalling your training.",
-    "Outsmart": "Make an Action or Reaction Roll of any kind using Know instead of the required Skill.",
-    "Parkour": "Gain a Free Re-roll when jumping, performing feats of acrobatics, or breaking a fall.",
-    "Pep Talk": "Gain a Free Re-roll when inspiring or coordinating others.",
-    "Physician": "Gain a Free Re-roll for all rolls made to find a diagnosis, to operate on someone, or to remove physical Conditions such as Hurt.",
-    "Pickpocket": "Gain a Free Re-roll when stealing something from somebody.",
-    "Proven Driver": "Choose one type of ride (cars, bikes, flying, etc.). Gain a Free Re-roll when driving, repairing, or evaluating rides of your chosen type.",
-    "Punch Reload": "[Quick Action] Once per combat, after failing a Reaction Roll against an Enemy, stand back up and immediately gain 1 Adrenaline.",
-    "Reporter": "Gain a Free Re-roll for all rolls made to interview people, gain information, and find contacts.",
-    "Scientist": "Choose a STEM discipline (engineering, chemistry, botany, etc.). Gain a Free Re-roll for all rolls regarding your chosen discipline.",
-    "Selfless": "Gain a Free Re-roll when defending or saving others, or when acting selflessly.",
-    "Shadow": "Gain a Free Re-roll when hiding, sneaking, or tailing someone.",
-    "Silver Tongue": "Gain a Free Re-roll for all rolls made to lie, to persuade others, to find a compromise, or to bargain.",
-    "Spinout": "[Full Turn] All Heroes on the ride you are driving skip their Reaction Turn during a Chase. Flip a coin. Heads: -1 Speed. Tails: +1 Speed.",
-    "That's All?": "Gain a Free Re-roll for all rolls made to show courage, to withstand pain, and to resist threats or interrogations.",
-    "Too Young to Die": "When filling in the Bad Box, you suffer no Condition. You can only gain this Feat when creating a Young Hero."
+    "Always Prepared": "[Quick Action] หยิบของที่มีประโยชน์ ข้อมูลสำคัญ หรืออาวุธขนาดเล็กที่ซ่อนง่ายออกมาใช้ได้ทันที",
+    "Archer": "ได้ Free Re-roll เมื่อใช้ ซ่อม ประเมิน หรือจัดการเกี่ยวกับธนู",
+    "Artist": "เลือกศิลปะ 1 แขนง (เช่น เต้น ร้องเพลง วาดรูป) ได้ Free Re-roll ทุกครั้งที่ทอยเกี่ยวกับศิลปะแขนงนั้น",
+    "Bodybuilder": "ได้ Free Re-roll เมื่อยก แบก หรือพังทำลายสิ่งของ",
+    "Car Jump": "[Full Turn] ขณะขับรถ พุ่งกระโดดข้ามสิ่งกีดขวางเพื่อผ่านไปได้ทันที หรือได้ +2 Speed ในฉากไล่ล่า แต่เมื่อลงพื้นรถจะเสีย 1 Armor (ใช้ได้เฉพาะรถ/เรือ ไม่รวมพาหนะบินได้)",
+    "Cash Flow": "เริ่มเกมด้วย 3 Cash และได้เพิ่ม 1 Cash ทุกครั้งที่เริ่ม Session ใหม่ (ยกเว้นตอนติดคุกหรือหลงอยู่กลางป่า)",
+    "Combo": "หลังโจมตีโดนศัตรู จ่าย 1 Adrenaline เพื่อทำดาเมจเพิ่ม +1 Grit (จ่ายเพิ่มต่อเนื่องได้อีกเพื่อต่อคอมโบ)",
+    "Counter": "ทอย Reaction โต้กลับศัตรูด้วย Brawn + Fight แทน Skill ที่เกมบังคับ และไม่โดนหัก -1 จาก Condition หรือสถานการณ์ใดๆ",
+    "Crazy Stunt": "[Full Turn] ขณะขับรถ ทำท่าผาดโผนสุดบ้าจนรถพังยับแล้วโยนเหรียญ: ออกหัว Director ติ๊ก Need 1 ช่อง / ออกก้อย ติ๊ก Need 5 ช่อง (ถ้าครบทุกช่องถือว่าชนะการไล่ล่าทันที)",
+    "Detective": "ได้ Free Re-roll เมื่อหาเบาะแส แกะรอย หรือค้นห้อง",
+    "Full Throttle!": "ขณะขับพาหนะ ไม่โดนหักลบจาก Nervous Condition และ Top Speed (ได้ 1 Adrenaline เมื่อเร่งถึง Top Speed ใช้ได้ 1 ครั้งต่อฉากไล่ล่า)",
+    "Flying Kick": "โจมตีศัตรูในระยะ Close หรือ Medium ได้โบนัส +1 และสามารถสู้มือเปล่าในระยะ Close ได้ตลอดโดยไม่ต้องจ่าย Adrenaline",
+    "Get Down!": "[Full Turn] คุณและฮีโร่อีก 1 คน รีบหลบเข้าที่กำบัง หลบห่ากระสุน หรือหลบรถชนได้ทันทีโดยไม่ต้องทอยเต๋า",
+    "Gunslinger": "ได้ Free Re-roll เมื่อใช้ ซ่อม ประเมิน หรือจัดการเกี่ยวกับปืนพกหรือปืนลูกโม่",
+    "Hacker": "ได้ Free Re-roll ทุกครั้งที่ทอยเกี่ยวกับคอมพิวเตอร์ การแฮ็กระบบ หรือเจาะระบบความปลอดภัยไอที",
+    "Hard to Kill": "เมื่อช่อง Bad Box ในแถบ Grit ถูกติ๊ก คุณจะได้ 1 Adrenaline และได้ +1 ในการทอยครั้งถัดไป",
+    "Head on a Swivel": "ได้ Free Re-roll เมื่อระวังภัยล่วงหน้า ป้องกันการซุ่มโจมตี หรือมองหาศัตรูที่ซ่อนอยู่",
+    "Heartbreaker": "ได้ Free Re-roll เมื่อหว่านเสน่ห์หรือสร้างความประทับใจให้คนอื่น",
+    "High Culture": "ได้ Free Re-roll ทุกครั้งที่ทอยเพื่อนึกความรู้ด้านวัฒนธรรม วรรณกรรม ประวัติศาสตร์ และภูมิศาสตร์",
+    "Hunter": "ได้ Free Re-roll เมื่อแกะรอย/ล่าสัตว์ หาทิศทาง หรือซ่อนตัวในธรรมชาติ",
+    "Intimidation": "ได้ Free Re-roll เมื่อข่มขู่หรือสอบสวนใครสักคน",
+    "Intuition": "[Quick Action] ถามขอเบาะแส/คำแนะนำจาก Director หรือหาจุดอ่อน (Weak Spot) ของศัตรูได้ทันที",
+    "I'll Make a Phone Call": "[Full Turn] โทรหา Contact เพื่อขอข้อมูล ขอความช่วยเหลือ ขอยืมรถ หรือขอเงินสูงสุด 3 Cash โดยจะได้รับของในช่วง Time-Out ถัดไป",
+    "Knife Thrower": "ได้โบนัส +1 เมื่อใช้อาวุธขว้าง (มีด ขวาน ดาวกระจาย ไพ่ ฯลฯ)",
+    "Lie to Me": "ได้ Free Re-roll เมื่ออ่านเจตนาของอีกฝ่ายหรือจับโกหก",
+    "Lockpick": "ได้ Free Re-roll เมื่อสะเดาะกุญแจ เปิดประตู หรือตู้เซฟที่ล็อกอยู่",
+    "Marksman": "ได้ Free Re-roll เมื่อใช้ ซ่อม ประเมิน หรือจัดการเกี่ยวกับปืนไรเฟิล ลูกซอง ปืนกลมือ หรือปืนกล",
+    "Martial Arts": "ได้ Free Re-roll ทุกการทอย Action และ Reaction เมื่อต่อสู้มือเปล่า",
+    "Master of Disguise": "ได้ Free Re-roll เมื่อปลอมตัว ทำตัวกลมกลืนไม่ให้ใครสังเกต หรือสวมรอยเป็นคนอื่น",
+    "Mastermind": "ทอยใหม่ (Repeat) การทอยแบบไหนก็ได้ 1 ครั้ง โดยไม่โดนหัก -1 จาก Condition หรือสถานการณ์ใดๆ",
+    "Mechanic": "ได้ Free Re-roll เมื่อสร้างหรือซ่อมแซมพาหนะและอุปกรณ์ต่างๆ",
+    "Military Background": "ได้ Free Re-roll เมื่อใช้ความรู้ทางการทหาร วางแผนยุทธวิธี หรือใช้ทักษะที่ฝึกมา",
+    "Outsmart": "สามารถใช้ Skill Know แทน Skill ที่เกมบังคับได้ในการทอย Action หรือ Reaction ทุกรูปแบบ",
+    "Parkour": "ได้ Free Re-roll เมื่อกระโดด โชว์ทักษะกายกรรม หรือกลิ้งลดแรงกระแทกจากการตกจากที่สูง",
+    "Pep Talk": "ได้ Free Re-roll เมื่อปลุกใจ ให้กำลังใจ หรือประสานงานกับคนอื่น",
+    "Physician": "ได้ Free Re-roll เมื่อวินิจฉัยโรค ผ่าตัด หรือรักษา Condition ทางกายภาพ (เช่น Hurt)",
+    "Pickpocket": "ได้ Free Re-roll เมื่อล้วงกระเป๋าหรือขโมยของจากตัวคนอื่น",
+    "Proven Driver": "เลือกพาหนะ 1 ประเภท (เช่น รถยนต์ มอเตอร์ไซค์ เครื่องบิน) ได้ Free Re-roll เมื่อขับ ซ่อม หรือประเมินพาหนะประเภทนั้น",
+    "Punch Reload": "[Quick Action] ใช้ได้ 1 ครั้งต่อการต่อสู้: หลังจากทอย Reaction แพ้ศัตรู ลุกขึ้นยืนใหม่และได้ 1 Adrenaline ทันที",
+    "Reporter": "ได้ Free Re-roll เมื่อสัมภาษณ์คน สืบหาข้อมูล หรือหา Contact ใหม่ๆ",
+    "Scientist": "เลือกสาขาวิทย์/เทค 1 แขนง (เช่น วิศวกรรม เคมี พฤกษศาสตร์) ได้ Free Re-roll ทุกการทอยเกี่ยวกับสาขานั้น",
+    "Selfless": "ได้ Free Re-roll เมื่อปกป้อง ช่วยชีวิตคนอื่น หรือทำอะไรอย่างไม่เห็นแก่ตัว",
+    "Shadow": "ได้ Free Re-roll เมื่อซ่อนตัว ย่องเงียบ หรือสะกดรอยตามใครสักคน",
+    "Silver Tongue": "ได้ Free Re-roll เมื่อโกหก โน้มน้าว หาทางประนีประนอม หรือต่อรองราคา",
+    "Spinout": "[Full Turn] ฮีโร่ทุกคนบนรถที่คุณขับข้ามเทิร์น Reaction ในฉากไล่ล่าได้ทันที แล้วโยนเหรียญ: ออกหัว -1 Speed / ออกก้อย +1 Speed",
+    "That's All?": "ได้ Free Re-roll เมื่อแสดงความกล้าหาญ ทนความเจ็บปวด หรือต้านทานการข่มขู่/สอบสวน",
+    "Too Young to Die": "เมื่อช่อง Bad Box ในแถบ Grit ถูกติ๊ก คุณจะไม่ติด Condition ใดๆ (เลือกได้เฉพาะตอนสร้างตัวละครวัย Young เท่านั้น)"
   }
 };
 // ===== DB MODAL =====
