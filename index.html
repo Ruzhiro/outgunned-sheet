@@ -1306,8 +1306,8 @@ function showTropeModal(){
   const ov=document.createElement('div');ov.className='modal-ov';ov.id='tm';ov.onclick=e=>{if(e.target===ov)ov.remove();};
   const borderColor=t.orange?'#e66b00':'var(--red)';
   ov.innerHTML=`<div class="modal-box" style="border-color:${borderColor};"><button onclick="document.getElementById('tm').remove()" style="position:absolute;top:10px;right:10px;background:none;border:1px solid #ccc;cursor:pointer;padding:2px 8px;font-size:12px;">✕</button><div class="modal-ttl" style="color:${borderColor};">${tn.toUpperCase()}</div><div style="font-size:12px;font-style:italic;color:${borderColor};margin-bottom:6px;">${t.quote}</div><div style="font-size:13px;color:#555;margin-bottom:8px;">${t.desc}</div><div style="font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Attribute Point: <strong style="color:${borderColor};">${t.attrs.join(' or ')}</strong></div><div class="modal-st">Skills (+1 each)</div><div class="tag-list">${t.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div><div class="modal-st">Feats (Choose 1)</div><div class="tag-list">${t.feats.map(f=>`<span class="tag">${fIcon(f)}${f}</span>`).join('')}</div></div>`;
-  document.body.appendChild(ov);
-}{
+  document.body.appendChild(ov);}
+function showRoleModal(){
   const rn=document.getElementById('role').value;if(!rn){showToast('Select a Role first');return;}
   const role=DB.roles[rn];if(!role)return;
   const old=document.getElementById('rm');if(old)old.remove();
