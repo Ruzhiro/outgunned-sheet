@@ -574,24 +574,36 @@ function renderDBContent(tab){
       };
       el.appendChild(div);
     });
-  } div.onclick = () => {
-  const idx = (S.feats || []).findIndex(f => f.n === name);
-  const titleEl = div.querySelector('.db-card-title');
-  if (idx >= 0) {
-    document.querySelectorAll('#featsList .feat-item').forEach(row => {
-      if (row.querySelector('.feat-n').value === name) row.remove();
-    });
-    S.feats = (S.feats || []).filter(f => f.n !== name);
-    div.classList.remove('selected');
-    titleEl.textContent = name;
-  } else {
-    addFeat(name, desc);
-    S.feats = [...(S.feats || []), { n: name, d: desc }];
-    div.classList.add('selected');
-    titleEl.textContent = `${name} ✓`;
-  }
-  mu();
-};
+  } else if (tab === 'feats') {
+    el.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;">กดเพื่อเพิ่ม/ลบออกจากชีท</div>';
+    Object.entries(DB.feats).forEach(([name, desc]) => {
+      const inSheet = (S.feats || []).some(f => f.n === name);
+      const div = document.createElement('div');
+      div.className = 'db-card' + (inSheet ? ' selected' : '');
+      div.innerHTML = `<div style="display:flex;gap:8px;align-items:flex-start;">
+        <div style="flex:1;">
+          <div class="db-card-title">${name} ${inSheet ? '✓' : ''}</div>
+          <div class="db-card-desc">${desc}</div>
+        </div>
+      </div>`;
+      div.onclick = () => {
+        const idx = (S.feats || []).findIndex(f => f.n === name);
+        const titleEl = div.querySelector('.db-card-title');
+        if (idx >= 0) {
+          document.querySelectorAll('#featsList .feat-item').forEach(row => {
+            if (row.querySelector('.feat-n').value === name) row.remove();
+          });
+          S.feats = (S.feats || []).filter(f => f.n !== name);
+          div.classList.remove('selected');
+          titleEl.textContent = name;
+        } else {
+          addFeat(name, desc);
+          S.feats = [...(S.feats || []), { n: name, d: desc }];
+          div.classList.add('selected');
+          titleEl.textContent = `${name} ✓`;
+        }
+        mu();
+      };
       el.appendChild(div);
     });
   }
